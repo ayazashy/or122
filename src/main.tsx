@@ -1,0 +1,19 @@
+import '@fontsource/ibm-plex-sans-arabic/400.css';
+import '@fontsource/ibm-plex-sans-arabic/500.css';
+import '@fontsource/ibm-plex-sans-arabic/600.css';
+import '@fontsource/ibm-plex-sans-arabic/700.css';
+import 'katex/dist/katex.min.css';
+import './index.css';
+
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import App from './App';
+import { ProgressProvider } from './store/useProgressStore';
+
+ReactDOM.createRoot(document.getElementById('root')!).render(
+  <React.StrictMode>
+    <ProgressProvider>
+      <App />
+    </ProgressProvider>
+  </React.StrictMode>,
+);
