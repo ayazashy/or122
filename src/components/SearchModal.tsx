@@ -23,7 +23,6 @@ export const SearchModal: React.FC<SearchModalProps> = ({
   onSelectQuestion,
 }) => {
   const { state } = useProgressStore();
-  const isAr = state.settings.lang === 'ar';
   const t = getText(state.settings.lang);
 
   const [query, setQuery] = useState('');
@@ -115,12 +114,12 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
                           <BookOpenCheck className="h-4 w-4 shrink-0 text-indigo-600 dark:text-indigo-400" />
-                          <span className="truncate text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
-                            {ch.code}: {isAr ? ch.titleAr : ch.titleEn}
+                          <span dir="ltr" className="math-ltr truncate text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
+                            {ch.code}: {ch.titleEn}
                           </span>
                         </div>
-                        <span className="shrink-0 rounded-full bg-indigo-100 px-2 py-0.5 text-[10px] font-bold text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300">
-                          {isAr ? blk.titleAr : blk.titleEn}
+                        <span dir="ltr" className="math-ltr shrink-0 rounded-full bg-indigo-100 px-2 py-0.5 text-[10px] font-bold text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300">
+                          {blk.titleEn}
                         </span>
                       </button>
                     );
@@ -147,8 +146,8 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                           <span>·</span>
                           <span>{item.sourceExam}</span>
                         </div>
-                        <div className="line-clamp-2 text-xs text-slate-700 dark:text-slate-300">
-                          <MathText text={isAr ? item.promptAr : item.promptEn} />
+                        <div dir="ltr" className="math-ltr line-clamp-2 text-start text-xs text-slate-700 dark:text-slate-300">
+                          <MathText text={item.promptEn} />
                         </div>
                       </div>
                     </button>

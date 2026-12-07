@@ -38,7 +38,6 @@ export const CombinedNotesCard: React.FC<CombinedNotesCardProps> = ({
   onJumpToQuestion,
 }) => {
   const { state, setChapterNote, setQuestionNote } = useProgressStore();
-  const isAr = state.settings.lang === 'ar';
   const t = getText(state.settings.lang);
 
   const [filterKind, setFilterKind] = useState<'all' | 'chapter' | 'question'>('all');
@@ -59,7 +58,7 @@ export const CombinedNotesCard: React.FC<CombinedNotesCardProps> = ({
         key: `chapter:${cid}`,
         kind: 'chapter',
         chapterId: cid as ChapterId,
-        title: ch ? `${ch.code} — ${isAr ? ch.titleAr : ch.titleEn}` : cid,
+        title: ch ? `${ch.code} — ${ch.titleEn}` : cid,
         note,
         updatedAt: '',
       });
@@ -76,7 +75,7 @@ export const CombinedNotesCard: React.FC<CombinedNotesCardProps> = ({
         questionId: qid,
         chapterId: q.chapterId,
         sourceExam: q.sourceExam,
-        prompt: isAr ? q.promptAr : q.promptEn,
+        prompt: q.promptEn,
         note,
         updatedAt: prog.updatedAt ?? '',
       });
@@ -88,7 +87,7 @@ export const CombinedNotesCard: React.FC<CombinedNotesCardProps> = ({
       if (b.updatedAt) return 1;
       return a.chapterId.localeCompare(b.chapterId);
     });
-  }, [state.chapterNotes, state.questionProgress, qMap, isAr]);
+  }, [state.chapterNotes, state.questionProgress, qMap]);
 
   const visibleNotes = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -237,11 +236,13 @@ export const CombinedNotesCard: React.FC<CombinedNotesCardProps> = ({
                       </div>
                     </div>
 
-                    <MathText
-                      text={item.kind === 'chapter' ? item.title : item.prompt}
-                      block
-                      className="mb-2 line-clamp-2 text-xs text-slate-600 dark:text-slate-400"
-                    />
+                    <div dir="ltr" className="math-ltr text-start">
+                      <MathText
+                        text={item.kind === 'chapter' ? item.title : item.prompt}
+                        block
+                        className="mb-2 line-clamp-2 text-xs text-slate-600 dark:text-slate-400"
+                      />
+                    </div>
                   </div>
 
                   {isEditing ? (
@@ -257,7 +258,7 @@ export const CombinedNotesCard: React.FC<CombinedNotesCardProps> = ({
                       dir="auto"
                       className="whitespace-pre-wrap rounded-lg border border-amber-200/80 bg-white px-3 py-2 text-sm text-slate-900 dark:border-amber-900/40 dark:bg-slate-900 dark:text-slate-100"
                     >
-                      {item.note}
+                      <MathText text={item.note} block />
                     </div>
                   )}
                 </div>

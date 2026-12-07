@@ -1,12 +1,15 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   AlertTriangle,
   Bookmark,
   CheckCircle2,
   ChevronDown,
+  ChevronLeft,
   ChevronUp,
   Flame,
-  ShieldCheck,
+  Layers,
+  ListOrdered,
+  RotateCcw,
   StickyNote,
   XCircle,
 } from 'lucide-react';
@@ -24,8 +27,8 @@ interface QuestionCardProps {
 }
 
 export const QuestionCard: React.FC<QuestionCardProps> = ({ question, indexLabel }) => {
-  const { state, recordAnswer, toggleBookmark, setQuestionNote } = useProgressStore();
-  const isAr = state.settings.lang === 'ar';
+  const { state, recordAnswer, toggleBookmark, setQuestionNote, setStepRevealMode } =
+    useProgressStore();
   const t = getText(state.settings.lang);
 
   const prog = state.questionProgress[question.id];
@@ -34,20 +37,32 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({ question, indexLabel
   const isCorrect = selected === question.correctOptionId;
 
   const [showSteps, setShowSteps] = useState(false);
+  const [revealedCount, setRevealedCount] = useState(1);
 
   const ch = CHAPTER_BY_ID[question.chapterId];
   const block = getBlockForChapter(question.chapterId);
+
+  const steps = question.stepsAr;
+  const stepMode = state.settings.stepRevealMode;
+
+  useEffect(() => {
+    setRevealedCount(1);
+  }, [question.id]);
 
   const handleChoose = (optId: OptionLetter) => {
     const ok = optId === question.correctOptionId;
     recordAnswer(question.id, optId, ok);
     setShowSteps(true);
+    setRevealedCount(stepMode === 'all' ? steps.length : 1);
   };
 
-  const stem = isAr ? question.stemAr : question.stemEn;
-  const prompt = isAr ? question.promptAr : question.promptEn;
-  const steps = isAr ? question.stepsAr : question.stepsEn;
-  const trap = isAr ? question.trapAr : question.trapEn;
+  // Course stems, prompts, and options are shown in English (official exam language), while UI/explanations remain Arabic.
+  const stem = question.stemEn || question.stemAr;
+  const prompt = question.promptEn;
+  const trap = question.trapAr;
+
+  const displayedSteps =
+    stepMode === 'all' ? steps : steps.slice(0, Math.min(revealedCount, steps.length));
 
   return (
     <article
@@ -63,13 +78,14 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({ question, indexLabel
             </span>
           )}
           <span
-            className={`rounded-full px-2.5 py-0.5 font-bold ${
+            dir="ltr"
+            className={`math-ltr rounded-full px-2.5 py-0.5 font-bold ${
               block.id === 'final'
                 ? 'bg-amber-100 text-amber-900 dark:bg-amber-950/70 dark:text-amber-300'
                 : 'bg-indigo-100 text-indigo-900 dark:bg-indigo-950/70 dark:text-indigo-300'
             }`}
           >
-            {isAr ? block.titleAr : block.titleEn} · {ch.code}
+            {block.titleEn} · {ch.code}
           </span>
           <span dir="ltr" className="math-ltr rounded-full bg-slate-100 px-2.5 py-0.5 font-mono font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
             {question.sourceExam}
@@ -80,12 +96,6 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({ question, indexLabel
               <span>
                 {t.practice.repeatBadge} {question.repeatCount}×
               </span>
-            </span>
-          )}
-          {question.mathVerified && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 font-semibold text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
-              <ShieldCheck className="h-3 w-3" />
-              <span>{t.practice.verifiedBadge}</span>
             </span>
           )}
         </div>
@@ -106,20 +116,26 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({ question, indexLabel
 
       {/* Stem & Visual (Tableau / Matrix / Iteration Table) */}
       {stem && (
-        <div className="rounded-xl bg-slate-50 px-3 py-2 text-xs sm:text-sm text-slate-700 dark:bg-slate-800/60 dark:text-slate-300">
+        <div
+          dir="ltr"
+          className="math-ltr rounded-xl bg-slate-50 px-3 py-2 text-start text-xs sm:text-sm text-slate-700 dark:bg-slate-800/60 dark:text-slate-300"
+        >
           <MathText text={stem} block />
         </div>
       )}
 
       {question.visual && <VisualRenderer visual={question.visual} />}
 
-      {/* Question Prompt */}
-      <div className="text-sm sm:text-base font-medium text-slate-900 dark:text-slate-100">
+      {/* Question Prompt (English, LTR) */}
+      <div
+        dir="ltr"
+        className="math-ltr text-start text-sm sm:text-base font-medium text-slate-900 dark:text-slate-100"
+      >
         <MathText text={prompt} block />
       </div>
 
-      {/* MCQ Options */}
-      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+      {/* MCQ Options (English, LTR) */}
+      <div dir="ltr" className="math-ltr grid grid-cols-1 gap-2 sm:grid-cols-2">
         {question.options.map((opt) => {
           const isPicked = selected === opt.id;
           const isRightOption = opt.id === question.correctOptionId;
@@ -141,11 +157,10 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({ question, indexLabel
               key={opt.id}
               type="button"
               onClick={() => handleChoose(opt.id)}
-              className={`flex items-start gap-2.5 rounded-xl border p-3 text-start text-xs sm:text-sm transition ${cardClass}`}
+              className={`flex items-start gap-2.5 rounded-xl border p-3 text-left text-xs sm:text-sm transition ${cardClass}`}
             >
               <span
-                dir="ltr"
-                className={`math-ltr flex h-6 w-6 shrink-0 items-center justify-center rounded-md font-mono text-xs font-extrabold ${
+                className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md font-mono text-xs font-extrabold ${
                   isAnswered && isRightOption
                     ? 'bg-emerald-600 text-white'
                     : isAnswered && isPicked
@@ -156,7 +171,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({ question, indexLabel
                 {opt.id}
               </span>
               <div className="min-w-0 flex-1 pt-0.5">
-                <MathText text={isAr ? opt.textAr : opt.textEn} />
+                <MathText text={opt.textEn} />
               </div>
             </button>
           );
@@ -192,16 +207,77 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({ question, indexLabel
       </button>
 
       {showSteps && (
-        <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 text-xs sm:text-sm dark:border-slate-700 dark:bg-slate-800/50">
+        <div className="space-y-2.5 rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 text-xs sm:text-sm dark:border-slate-700 dark:bg-slate-800/50">
+          {steps.length > 1 && (
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2 dark:border-slate-700">
+              <div className="flex items-center gap-1 rounded-lg bg-white p-0.5 shadow-sm dark:bg-slate-900">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setStepRevealMode('step');
+                    setRevealedCount(1);
+                  }}
+                  className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-bold transition ${
+                    stepMode === 'step'
+                      ? 'bg-indigo-700 text-white'
+                      : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300'
+                  }`}
+                >
+                  <Layers className="h-3 w-3" />
+                  <span>{t.practice.stepByStepBtn}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setStepRevealMode('all')}
+                  className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-bold transition ${
+                    stepMode === 'all'
+                      ? 'bg-indigo-700 text-white'
+                      : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300'
+                  }`}
+                >
+                  <ListOrdered className="h-3 w-3" />
+                  <span>{t.practice.showAllStepsBtn}</span>
+                </button>
+              </div>
+
+              {stepMode === 'step' && (
+                <div className="flex items-center gap-1.5">
+                  {revealedCount > 1 && (
+                    <button
+                      type="button"
+                      onClick={() => setRevealedCount(1)}
+                      className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-semibold text-slate-500 hover:bg-slate-200/70 dark:text-slate-400"
+                    >
+                      <RotateCcw className="h-3 w-3" />
+                      <span>{t.practice.resetStepsBtn}</span>
+                    </button>
+                  )}
+                  {revealedCount < steps.length && (
+                    <button
+                      type="button"
+                      onClick={() => setRevealedCount((c) => Math.min(steps.length, c + 1))}
+                      className="inline-flex items-center gap-1 rounded-lg bg-indigo-700 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-indigo-800"
+                    >
+                      <span>
+                        {t.practice.nextStepBtn} ({revealedCount}/{steps.length})
+                      </span>
+                      <ChevronLeft className="h-3 w-3" />
+                    </button>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+
           <ol className="list-decimal list-inside space-y-1.5 text-slate-800 dark:text-slate-200">
-            {steps.map((st, idx) => (
+            {displayedSteps.map((st, idx) => (
               <li key={idx}>
                 <MathText text={st} />
               </li>
             ))}
           </ol>
 
-          {trap && (
+          {trap && (stepMode === 'all' || revealedCount >= steps.length) && (
             <div className="mt-2 flex items-start gap-2 rounded-lg border border-amber-300 bg-amber-50 p-2.5 text-xs text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
               <div>

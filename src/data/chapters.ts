@@ -1,5 +1,8 @@
 import type { ChapterId, ChapterMeta } from '../types';
 
+export const ALSAUDI_PLAYLIST_URL =
+  'https://www.youtube.com/playlist?list=PLiOsrzh6MHoMQzTcG4P2Pz76oIdntTYs9';
+
 export const CHAPTERS: ChapterMeta[] = [
   {
     id: 'ch1',
@@ -11,20 +14,20 @@ export const CHAPTERS: ChapterMeta[] = [
     summaryEn:
       'Translate word problems into decision variables, a linear objective function (Max/Min), resource/demand constraints, and non-negativity conditions.',
     ksuExamTipAr:
-      'انتبه لصياغة الجدول أفقياً أم عمودياً: إذا كانت المصادر في الصفوف والمنتجات في الأعمدة فالمتغيرات x1, x2 تضرب عبر الأعمدة في كل صف قيد.',
+      'انتبه لاتجاه الجدول أفقياً أم عمودياً: إذا كانت المصادر في الصفوف والمنتجات في الأعمدة فإن متغيرات القرار ($x_1, x_2$) تُضرب أفقياً عبر الأعمدة في كل صف قيد.',
     ksuExamTipEn:
-      'Check row vs column orientation carefully: usually columns represent products (x1, x2) and each row gives one resource constraint (<= available) or requirement (>= at least).',
+      'Check row vs column orientation carefully: columns usually represent products ($x_1, x_2$) and each row gives one resource constraint ($\\le$) or minimum requirement ($\\ge$).',
     checklistAr: [
-      'تعريف متغيرات القرار بدقة (x1, x2, ...)',
-      'كتابة دالة الهدف (تعظيم ربح Max أو تصغير تكلفة Min)',
-      'تمييز قيود الإمكانيات (<= at most) عن قيود المتطلبات (>= at least)',
-      'التأكد من خطية جميع الدوال وشرط عدم السلبية x_i >= 0',
+      'تعريف متغيرات القرار بدقة ($x_1, x_2, \\dots$)',
+      'كتابة دالة الهدف (تعظيم ربح $\\max$ أو تصغير تكلفة $\\min$)',
+      'تمييز قيود السعة والإمكانيات ($\\le$) عن قيود المتطلبات الدنيا ($\\ge$)',
+      'التأكد من خطية جميع الدوال وشرط عدم السلبية ($x_i \\ge 0$)',
     ],
     checklistEn: [
-      'Define decision variables x1, x2 unambiguously',
-      'Formulate objective Z (Maximize profit or Minimize cost)',
-      'Distinguish resource limits (<=) from minimum quotas (>=)',
-      'Verify linearity and non-negativity x_i >= 0',
+      'Define decision variables $x_1, x_2$ unambiguously',
+      'Formulate objective $Z$ (Maximize profit or Minimize cost)',
+      'Distinguish resource limits ($\\le$) from minimum quotas ($\\ge$)',
+      'Verify linearity and non-negativity $x_i \\ge 0$',
     ],
     formulas: [
       {
@@ -38,10 +41,45 @@ export const CHAPTERS: ChapterMeta[] = [
         titleAr: 'المكونات الأساسية الثلاثة للبرنامج الخطي',
         titleEn: 'Three Pillars of an LP Model',
         bodyAr:
-          'يتكون كل نموذج برمجة خطية من: (1) متغيرات القرار غير السالبة، (2) دالة هدف خطية مطلوبة تعظيمها أو تصغيرها، (3) قيود خطية تمثل الموارد المتاحة أو متطلبات السوق.',
+          'يتكون كل نموذج برمجة خطية من: (1) متغيرات القرار غير السالبة ($x_j \\ge 0$)، (2) دالة هدف خطية مطلوبة تعظيمها أو تصغيرها، (3) قيود خطية تمثل الموارد المتاحة ($\\le$) أو متطلبات السوق ($\\ge$).',
         bodyEn:
-          'Every LP model requires: (1) non-negative decision variables, (2) a linear objective function to maximize or minimize, and (3) linear constraints modeling limited inputs or required outputs.',
+          'Every LP model requires non-negative decision variables, a linear objective function, and linear constraints.',
       },
+    ],
+    walkthrough: [
+      {
+        titleAr: 'قراءة الجدول وتحديد متغيرات القرار',
+        explanationAr:
+          'نفرض مثلاً مصنعاً ينتج طاولات ($x_1$) وكراسي ($x_2$). نبدأ دائماً بتحديد الكميات المجهولة المراد حسابها وإضافة شرط عدم السلبية.',
+        formulaTex: 'x_1 = \\text{Tables}, \\quad x_2 = \\text{Chairs}, \\qquad x_1, x_2 \\ge 0',
+      },
+      {
+        titleAr: 'صياغة دالة الهدف (Objective Function)',
+        explanationAr:
+          'إذا كان ربح الطاولة $50$ وربح الكرسي $40$ والمطلوب تعظيم الربح الإجمالي، نكتب دالة الهدف خطياً:',
+        formulaTex: '\\max Z = 50x_1 + 40x_2',
+      },
+      {
+        titleAr: 'تحويل الموارد والمتطلبات إلى قيود خطية',
+        explanationAr:
+          'عبارة "لا يتجاوز" أو "المتاح" تعني $\\le$، وعبارة "على الأقل" تعني $\\ge$. مثال الساعات والمواد:',
+        visual: {
+          kind: 'table',
+          captionAr: 'مثال قيود الإنتاج المتوازنة',
+          headers: ['Resource / Rule', 'Linear Inequality'],
+          rows: [
+            ['Carpentry (max 240 hr)', '$6x_1 + 4x_2 \\le 240$'],
+            ['Painting (max 100 hr)', '$x_1 + 2x_2 \\le 100$'],
+            ['Min Chairs Quota (at least 10)', '$x_2 \\ge 10$'],
+          ],
+        },
+      },
+    ],
+    videos: [
+      { title: 'Lec 1 — Introduction', videoId: 'ZsG2d8Uo2b8' },
+      { title: 'Lec 2 — Model Building', videoId: 'jvSZ2XPWhKU' },
+      { title: 'Lec 3 — Model Building', videoId: 'XkdQw6i4Sk4' },
+      { title: 'Lec 4 — Model Building', videoId: 'R0OprELnqFg' },
     ],
   },
   {
@@ -50,23 +88,23 @@ export const CHAPTERS: ChapterMeta[] = [
     titleAr: 'الطريقة البيانية لمتغيرين',
     titleEn: 'Graphical Method (2 Variables)',
     summaryAr:
-      'تمثيل القيود في المستوى (x1, x2)، تحديد منطقة الحلول الممكنة المحدبة، وحساب قيمة Z عند رؤوس المنطقة أو بخط تساوي الربح/التكلفة.',
+      'تمثيل القيود في المستوى $(x_1, x_2)$، تحديد منطقة الحلول الممكنة المحدبة، وحساب قيمة $Z$ عند رؤوس المنطقة.',
     summaryEn:
-      'Plot linear boundaries in the (x1, x2)-plane, shade the convex feasible region, and find optimality via corner-point evaluation or iso-profit/iso-cost lines.',
+      'Plot linear boundaries in the $(x_1, x_2)$-plane, shade the convex feasible region, and find optimality via corner-point evaluation.',
     ksuExamTipAr:
-      'تُعد الحالات الأربع الأساسية في اختبارات الفصل الأول هدفاً دائماً: حل وحيد، لا يوجد حل ممكن (منطقة فارغة)، حلول مثلى متعددة على ضلع كامل، أو حل غير محدود (Unbounded).',
+      'الحالات الأربع الأساسية بالاختبار: حل وحيد، عدم وجود حل ممكن (منطقة فارغة)، حلول مثلى متعددة على ضلع كامل، أو حل غير محدود (Unbounded).',
     ksuExamTipEn:
-      'Always test all 4 graphical outcomes: unique corner optimum, infeasible (empty region), multiple optimal solutions along an edge AB, and unbounded solution.',
+      'Always test all 4 graphical outcomes: unique corner optimum, infeasible, multiple optimal solutions, and unbounded solution.',
     checklistAr: [
-      'إيجاد نقطتي التقاطع مع المحورين لكل قيد وتحديد اتجاه التظليل بنقطة اختبار مثل (0,0)',
+      'إيجاد نقطتي التقاطع مع المحورين لكل قيد وتحديد اتجاه التظليل بنقطة اختبار مثل $(0,0)$',
       'إيجاد نقاط الزاوية (الركنية) بحل تقاطع المستقيمات جبرياً',
-      'تقييم Z عند كل رأس أو استخدام ميل خط تساوي الربح -c1/c2',
+      'تقييم $Z$ عند كل رأس أو استخدام ميل خط تساوي الربح $-c_1/c_2$',
       'تشخيص حالات تعدد الحلول المثلى وعدم المحدودية وعدم الإمكانية',
     ],
     checklistEn: [
-      'Find intercepts and test feasibility half-plane using a test point like (0,0)',
+      'Find intercepts and test feasibility half-plane using $(0,0)$',
       'Solve active constraint intersections to locate all corner points',
-      'Evaluate Z at all corners (or slide iso-profit/iso-cost line)',
+      'Evaluate $Z$ at all corners',
       'Diagnose unique, infeasible, alternative optima, and unbounded cases',
     ],
     formulas: [
@@ -76,7 +114,7 @@ export const CHAPTERS: ChapterMeta[] = [
         tex: 'a_{11}x_1 + a_{12}x_2 = b_1, \\; a_{21}x_1 + a_{22}x_2 = b_2 \\implies x_1 = \\frac{\\Delta x_1}{\\Delta}, \\; x_2 = \\frac{\\Delta x_2}{\\Delta}',
       },
       {
-        labelAr: 'ميل دالة الهدف (خط Iso-profit)',
+        labelAr: 'ميل دالة الهدف (Iso-Profit / Iso-Cost)',
         labelEn: 'Iso-Profit / Iso-Cost Slope',
         tex: 'Z = c_1 x_1 + c_2 x_2 \\implies \\text{slope} = -\\frac{c_1}{c_2}',
       },
@@ -86,10 +124,47 @@ export const CHAPTERS: ChapterMeta[] = [
         titleAr: 'الحالات الأربع لنتيجة الحل البياني',
         titleEn: 'Four Possible Graphical Outcomes',
         bodyAr:
-          'في نموذج المتغيرين تكون النتيجة واحدة من أربع: حل أمثل وحيد عند رأس واحد، عدم وجود حل ممكن (تقاطع القيود فارغ)، عدد لا نهائي من الحلول المثلى (الهدف موازٍ لضلع أمثل)، أو حل غير محدود عندما ينمو Z إلى ما لا نهاية داخل منطقة مفتوحة.',
+          'في نموذج المتغيرين تكون النتيجة واحدة من أربع: حل أمثل وحيد عند رأس واحد، عدم وجود حل ممكن (تقاطع القيود فارغ)، عدد لا نهائي من الحلول المثلى (الهدف موازٍ لضلع أمثل)، أو حل غير محدود عندما ينمو $Z$ إلى ما لا نهاية داخل منطقة مفتوحة.',
         bodyEn:
-          'A 2-variable LP results in exactly one of four cases: (1) unique optimal corner, (2) infeasible (empty feasible set), (3) multiple optimal solutions (objective parallel to a binding edge), or (4) unbounded (Z improves indefinitely along an open direction).',
+          'A 2-variable LP yields: unique optimal corner, infeasible, multiple optima, or unbounded.',
       },
+    ],
+    walkthrough: [
+      {
+        titleAr: 'إيجاد تقاطعات المحاور وتحديد المنطقة الممكنة',
+        explanationAr:
+          'للمسألة $\\max Z = 5x_1 + 4x_2$ تحت القيدين $6x_1 + 4x_2 \\le 24$ و $x_1 + 2x_2 \\le 6$ ($x_1, x_2 \\ge 0$): نضع $x_1=0$ ثم $x_2=0$ لرسم كل مستقيم، والنقطة $(0,0)$ تحقق القيدين فيكون التظليل نحو الأصل.',
+        formulaTex: 'L_1: (4, 0),\\; (0, 6) \\qquad L_2: (6, 0),\\; (0, 3)',
+      },
+      {
+        titleAr: 'حساب رؤوس منطقة الحلول الممكنة',
+        explanationAr:
+          'نقاط الزاوية المحصورة داخل المنطقة الممكنة هي: $(0,0)$، $(4,0)$، $(0,3)$، وتقاطع $L_1$ مع $L_2$: بطرح معادلتيهما نحصل على $(3, 1.5)$.',
+        formulaTex: '6x_1 + 4x_2 = 24, \\; 2x_1 + 4x_2 = 12 \\implies 4x_1 = 12 \\implies x_1 = 3,\\; x_2 = 1.5',
+      },
+      {
+        titleAr: 'تقييم $Z$ عند جميع الرؤوس لاختيار الأمثل',
+        explanationAr:
+          'نعوّض إحداثيات كل رأس في $Z = 5x_1 + 4x_2$. أكبر قيمة هي $Z = 21$ عند النقطة $(3, 1.5)$.',
+        visual: {
+          kind: 'table',
+          captionAr: 'مقارنة قيم دالة الهدف عند الرؤوس',
+          headers: ['Corner Point $(x_1, x_2)$', 'Evaluation', '$Z$'],
+          rows: [
+            ['$(0, 0)$', '$5(0)+4(0)$', '$0$'],
+            ['$(0, 3)$', '$5(0)+4(3)$', '$12$'],
+            ['$(4, 0)$', '$5(4)+4(0)$', '$20$'],
+            ['$(3, 1.5)$ ★ Optimal', '$5(3)+4(1.5)$', '$21$'],
+          ],
+        },
+      },
+    ],
+    videos: [
+      { title: 'Lec 5 — Graphical Method', videoId: '0dp4F8Bk1f8' },
+      { title: 'Lec 6 — Graphical Method', videoId: '15Ix_T_n7kM' },
+      { title: 'Lec 7 — Graphical Method', videoId: 'Tlx0XGeyKaE' },
+      { title: 'Lec 8 — Exam I Review', videoId: 'g0al-N9News', isReview: true },
+      { title: 'Lec 9 — Exam I Review', videoId: 'iQauB4hO_Ls', isReview: true },
     ],
   },
   {
@@ -98,48 +173,72 @@ export const CHAPTERS: ChapterMeta[] = [
     titleAr: 'تحليل الحساسية (البياني)',
     titleEn: 'Sensitivity Analysis',
     summaryAr:
-      'دراسة أثر تغيير الطرف الأيمن للقيود b_i (أسعار الظل ومدى الصلاحية) وأثر تغيير معاملات دالة الهدف c_j دون تغيّر نقطة الأساس المثلى.',
+      'دراسة أثر تغيير الطرف الأيمن للقيود $b_i$ (أسعار الظل ومدى الصلاحية) وأثر تغيير معاملات دالة الهدف $c_j$ دون تغيّر نقطة الأساس المثلى.',
     summaryEn:
-      'Analyze how changes in constraint RHS values b_i (shadow prices and validity intervals) and objective coefficients c_j affect the optimal solution.',
+      'Analyze how changes in RHS values $b_i$ (shadow prices and validity intervals) and objective coefficients $c_j$ affect the optimal solution.',
     ksuExamTipAr:
-      'مصطلحات شرائح جامعة الملك سعود: القيد المربوط يُكتب أحياناً "Bending constraint" (مورد نادر rare resource)، وغير المربوط "Non-bending" (مورد متاح available resource). وسعر الظل في المقرر دائماً غير سالب (>= 0)!',
+      'مصطلحات شرائح المقرر: القيد المربوط يُكتب "Bending constraint" (مورد نادر rare resource)، وغير المربوط "Non-bending" (مورد متاح available resource). وسعر الظل في المقرر دائماً $\\ge 0$.',
     ksuExamTipEn:
-      'KSU Terminology Alert: Slides spell binding constraints as "Bending constraint" (rare resource) and non-binding as "Non-bending" (available resource). KSU Shadow Price is always >= 0!',
+      'Slides write "Bending constraint" (rare resource) and "Non-bending" (available resource). Shadow Price is always $\\ge 0$.',
     checklistAr: [
-      'التمييز بين القيد المربوط (Bending / slack = 0) والقيد غير المربوط (Non-bending / slack > 0)',
-      'إزاحة القيد المربوط موازياً نحو الرأس المجاور لحساب Δ و b_min و b_max',
-      'حساب سعر الظل غير السالب: |Z_new - Z_old| / |b_new - b_old| (ويساوي 0 لغير المربوط)',
-      'حصر ميل دالة الهدف -c1/c2 بين ميلي القيدين المربوطين عند النقطة المثلى لإيجاد مجال c1 و c2',
+      'التمييز بين القيد المربوط ($\\text{Bending},\\; \\text{slack} = 0$) والقيد غير المربوط ($\\text{Non-bending},\\; \\text{slack} > 0$)',
+      'إزاحة القيد المربوط موازياً نحو الرأس المجاور لحساب $\\Delta$ والفترة $[b_{\\min}, b_{\\max}]$',
+      'حساب سعر الظل غير السالب $|Z_{\\text{new}} - Z_{\\text{old}}| / |b_{\\text{new}} - b_{\\text{old}}|$ (وصفر لغير المربوط)',
+      'حصر ميل دالة الهدف $-c_1/c_2$ بين ميلي القيدين المربوطين لإيجاد مجال $c_1$ و $c_2$',
     ],
     checklistEn: [
-      'Classify constraints passing through optimum (Bending, slack=0) vs inactive (Non-bending, slack>0)',
-      'Shift bending constraint parallel to adjacent corners to obtain Δ and [b_min, b_max]',
-      'Compute non-negative Shadow Price = |Z_new - Z_old| / Δ (always 0 for non-bending)',
-      'Bound -c1/c2 between the two binding constraint slopes to compute range of c1 or c2',
+      'Classify tight constraints (Bending, $\\text{slack}=0$) vs inactive (Non-bending, $\\text{slack}>0$)',
+      'Shift bending constraint parallel to adjacent corners for $[b_{\\min}, b_{\\max}]$',
+      'Compute Shadow Price $= |Z_{\\text{new}} - Z_{\\text{old}}| / \\Delta$ ($0$ for non-bending)',
+      'Bound $-c_1/c_2$ between the two binding constraint slopes',
     ],
     formulas: [
       {
-        labelAr: 'سعر الظل (اتفاقية OR 122 غير السالبة)',
+        labelAr: 'سعر الظل (Shadow Price)',
         labelEn: 'Shadow Price (KSU Non-Negative Convention)',
         tex: '\\text{Shadow Price} = \\frac{|Z_{\\text{new}} - Z_{\\text{old}}|}{|b_{\\text{new}} - b_{\\text{old}}|} = \\frac{|\\Delta Z|}{\\Delta b} \\ge 0',
         noteAr: 'يساوي صفراً دائماً لأي قيد غير مربوط (Available / Non-bending).',
-        noteEn: 'Always 0 for any non-bending (available) constraint.',
+        noteEn: 'Always $0$ for any non-bending constraint.',
       },
       {
-        labelAr: 'مدى صلاحية معامل الهدف c1 أو c2',
+        labelAr: 'مدى صلاحية معاملات الهدف ($c_1, c_2$)',
         labelEn: 'Objective Coefficient Slope Bounds',
         tex: '\\text{slope}_{\\text{binding},1} \\le -\\frac{c_1}{c_2} \\le \\text{slope}_{\\text{binding},2}',
       },
     ],
     concepts: [
       {
-        titleAr: 'سعر الظل مقابل القيمة المخفضة للموارد المتاحة',
+        titleAr: 'سعر الظل للموارد النادرة مقابل المتاحة',
         titleEn: 'Binding (Rare) vs Non-Binding (Available) Resources',
         bodyAr:
-          'إذا مرّ مستقيم القيد بالنقطة المثلى فهو قيد مربوط (Bending) ومورده نادر؛ أي زيادة بمقدار وحدة واحدة تغيّر Z بمقدار سعر الظل. أما القيد الذي لا يمر بالنقطة المثلى ففيه فائض غير مستخدم وسعر ظله صفر.',
+          'إذا مرّ مستقيم القيد بالنقطة المثلى فهو قيد مربوط (Bending) ومورده نادر؛ زيادة وحدة واحدة تغيّر $Z$ بمقدار سعر الظل. أما القيد غير المار بالنقطة المثلى ففيه فائض ($\\text{slack} > 0$) وسعر ظله $= 0$.',
         bodyEn:
-          'Constraints tight at the optimal corner are binding ("bending") rare resources with positive or zero shadow price. Loose constraints have unused slack, zero shadow price, and yield minimum reduced/increased resource bounds by shifting them through the optimal vertex.',
+          'Binding constraints pass through the optimal corner; loose constraints have positive slack and zero shadow price.',
       },
+    ],
+    walkthrough: [
+      {
+        titleAr: 'تصنيف القيود عند النقطة المثلى $(3, 1.5)$',
+        explanationAr:
+          'نعوض النقطة المثلى $(3, 1.5)$ في القيود: كلا القيدين $6(3)+4(1.5)=24$ و $(3)+2(1.5)=6$ يتحقق بالمساواة التامة، إذن كلاهما قيد مربوط (Bending) ومورد نادر.',
+        formulaTex: '\\text{Slack } s_1 = 0, \\quad s_2 = 0 \\implies \\text{Both Bending (Rare)}',
+      },
+      {
+        titleAr: 'إيجاد مدى صلاحية $c_1$ (مع تثبيت $c_2 = 4$)',
+        explanationAr:
+          'نحصر ميل دالة الهدف بين ميلي القيدين المربوطين عند $(3, 1.5)$ وهما $-3/2$ و $-1/2$:',
+        formulaTex: '-\\frac{3}{2} \\le -\\frac{c_1}{4} \\le -\\frac{1}{2} \\implies 2 \\le c_1 \\le 6',
+      },
+      {
+        titleAr: 'حساب سعر الظل للقيد الأول ($b_1$)',
+        explanationAr:
+          'تتقاطع حدود $b_1$ الممكنة على القيد الثاني بين $(0,3)$ حيث $b_1=12$ و $(6,0)$ حيث $b_1=36$. إذا تغيّر $b_1$ إلى $25$ يصبح $x_1 = 3.25, x_2 = 1.375$ و $Z_{\\text{new}} = 21.75$:',
+        formulaTex: 'b_1 \\in [12, 36], \\qquad \\text{Shadow Price}_1 = \\frac{|21.75 - 21|}{|25 - 24|} = 0.75',
+      },
+    ],
+    videos: [
+      { title: 'Lec 10 — Sensitivity Analysis', videoId: 'LHR-QpkrJVo' },
+      { title: 'Lec 11 — Sensitivity Analysis', videoId: '50wLcFNmdSk' },
     ],
   },
   {
@@ -148,33 +247,33 @@ export const CHAPTERS: ChapterMeta[] = [
     titleAr: 'خوارزمية السمبلكس',
     titleEn: 'The Simplex Algorithm',
     summaryAr:
-      'تحويل البرنامج الخطي إلى الصيغة القياسية بإضافة متغيرات الفائض والعجز، وبناء جداول السمبلكس، واختبار النسبة، وتشخيص التلاشي وعدم المحدودية وتعدد الحلول.',
+      'تحويل البرنامج الخطي إلى الصيغة القياسية بإضافة متغيرات الفائض والعجز، وبناء جداول السمبلكس، واختبار النسبة، وتشخيص التلاشي وتعدد الحلول وعدم المحدودية.',
     summaryEn:
-      'Convert LPPs to standard form with slack (s_i) and excess (e_i) variables, perform Simplex tableau iterations, ratio tests, and identify degeneracy, unboundedness, or multiple optima.',
+      'Convert LPPs to standard form with slack ($s_i$) and excess ($e_i$) variables, execute Simplex tableaus, ratio tests, and diagnose special cases.',
     ksuExamTipAr:
-      'أهم نمط اختبار في الميد الثاني (تكرر في 451 و 452 و 462): يعطيك جدول سمبلكس وسيط ويطلب منك إجراء تكرار واحد ثم تحديد قيم الخلايا المخفية A, B, C, D, E وما إذا كانت المسألة Degenerate.',
+      'نمط الاختبار الأشهر في الميد الثاني (تكرر في 451 و 452 و 462): جدول سمبلكس وسيط مع خلايا رمزية ($A, B, C, D, E$) ويُطلب إجراء تكرار واحد ثم تحديد حالة التلاشي.',
     ksuExamTipEn:
-      'Top Mid-2 Exam Pattern (451, 452, 462): Given an intermediate tableau, perform ONE pivot iteration and find masked entries A, B, C, D, E, Z improvement, and degeneracy.',
+      'Top Mid-2 Pattern: execute one pivot step on an intermediate tableau to determine masked cells and degeneracy.',
     checklistAr: [
-      'إضافة +s_i لقيود <= و -e_i لقيود >= لحساب عدد المتغيرات n والأساسية m والحلول C(n,m)',
-      'اتفاقية صف Z: Z - c1 x1 - c2 x2 - ... = 0 (في Max يدخل أكثر قيمة سالبة؛ في Min أكثر قيمة موجبة)',
-      'تطبيق اختبار النسبة RHS / a_ik للأعداد الموجبة تماماً فقط (a_ik > 0)',
-      'التعرف على التلاشي (BV برقم RHS = 0 أو Ratio فائز = 0)، عدم المحدودية (لا يوجد موجب في عمود الدخول)، وتعدد الحلول (NBV في صف Z = 0 عند المثالية)',
+      'إضافة $+s_i$ لقيود $\\le$ و $-e_i$ لقيود $\\ge$ وحساب عدد المتغيرات $n$ والأساسية $m$ والحلول $\\binom{n}{m}$',
+      'اتفاقية صف الهدف: $Z - c_1 x_1 - c_2 x_2 - \\dots = 0$ (في $\\max$ يدخل الأكثر سالبية؛ في $\\min$ الأكثر موجبية)',
+      'تطبيق اختبار النسبة $\\text{RHS} / a_{ik}$ على الأعداد الموجبة تماماً فقط ($a_{ik} > 0$)',
+      'تمييز التلاشي ($\\text{RHS} = 0$ أو فائز $\\text{RT} = 0$)، عدم المحدودية ($\\forall a_{ik} \\le 0$)، وتعدد الحلول (معامل متغير غير أساسي $= 0$)',
     ],
     checklistEn: [
-      'Add slack +s_i (<=) or subtract excess -e_i (>=); count BVs (m), NBVs (n-m), and C(n,m) basic solutions',
-      'Row-0 convention Z - c_j x_j = 0: Max enters most negative & stops when all >= 0; Min enters most positive & stops when all <= 0',
-      'Ratio Test RHS / a_ik only over strictly positive entries a_ik > 0',
-      'Recognize Degeneracy (RHS=0 or winning RT=0 -> ΔZ=0), Unboundedness (all a_ik <= 0), and Multiple Optima (NBV coeff = 0 at optimum)',
+      'Add $+s_i$ or subtract $-e_i$; count BVs ($m$), NBVs ($n-m$), and $\\binom{n}{m}$ solutions',
+      'Row-0 convention $Z - \\sum c_j x_j = 0$',
+      'Minimum Ratio Test over $a_{ik} > 0$ only',
+      'Diagnose Degeneracy, Unboundedness, and Multiple Optima',
     ],
     formulas: [
       {
-        labelAr: 'عدد الحلول الأساسية الممكن نظرياً',
+        labelAr: 'عدد الحلول الأساسية الممكنة نظرياً',
         labelEn: 'Total Number of Basic Solutions',
-        tex: '\\binom{n}{m} = \\frac{n!}{m!(n-m)!}, \\quad \\text{Basic vars} = m, \\quad \\text{Non-basic vars} = n - m',
+        tex: '\\binom{n}{m} = \\frac{n!}{m!(n-m)!}, \\quad \\text{Basic} = m, \\quad \\text{Non-basic} = n - m',
       },
       {
-        labelAr: 'قاعدة اختبار النسبة والدوران',
+        labelAr: 'اختبار النسبة وقاعدة التحديث الدوراني',
         labelEn: 'Minimum Ratio Test & Pivot Row Operation',
         tex: '\\text{RT}_i = \\frac{\\text{RHS}_i}{a_{ik}} \\; (a_{ik} > 0), \\qquad R_{\\text{new}} = R_{\\text{old}} - c_{\\text{pivot col}} \\cdot R_{\\text{pivot}}',
       },
@@ -184,26 +283,84 @@ export const CHAPTERS: ChapterMeta[] = [
         titleAr: 'شروط التوقف والحالات الخاصة في جدول السمبلكس',
         titleEn: 'Stopping Criteria & Special Cases in Simplex Tableaus',
         bodyAr:
-          'في تعظيم Z يتوقف التكرار عندما تكون جميع معاملات صف Z >= 0 (وفي التصغير <= 0). إذا تساوت أصغر نسبة أو كان الفائز RHS=0 ظهرت حالة التلاشي Degeneracy حيث تتغير المتغيرات الأساسية دون تحسن في قيمة Z.',
+          'في تعظيم $Z$ يتوقف التكرار عندما تكون جميع معاملات صف $Z$ غير سالبة ($\\ge 0$)، وفي التصغير عندما تكون كلها $\\le 0$. وعند تساوي $\\text{RT}=0$ أو وجود $\\text{RHS}=0$ تظهر حالة التلاشي (Degeneracy) ولا تتحسن $Z$ ($\\Delta Z = 0$).',
         bodyEn:
-          'For Row 0 written as Z - Σ c_j x_j = 0: Max is optimal when all Row-0 coefficients are >= 0; Min is optimal when all Row-0 coefficients are <= 0. When the winning ratio is 0 (a current BV has RHS = 0), Z stays unchanged (ΔZ = 0) and the solution is degenerate.',
+          'Max stops when all Row-0 NBV entries are $\\ge 0$; Min stops when all are $\\le 0$. Winning ratio $0$ implies degeneracy ($\\Delta Z = 0$).',
       },
     ],
     workedVisual: {
       kind: 'simplex',
-      captionAr: 'مثال من اختبار فعلي متكرر (451 / 452 / 462): X4 يدخل و S2 و X3 يتنافسان على الخروج',
-      captionEn: 'Repeated KSU Exam Tableau (451/452/462): X4 enters (Row 0 = -1.33)',
-      headers: ['BV', 'X1', 'X2', 'X3', 'X4', 'S1', 'S2', 'S3', 'S4', 'Z', 'RT'],
+      captionAr: 'جدول سمبلكس لاختبار اختيار المتغير الداخل والخارج والتلاشي',
+      captionEn: 'Simplex Tableau Example ($X_4$ enters, $X_3$ leaves with $\\text{RT} = 0$)',
+      headers: ['BV', 'X1', 'X2', 'X3', 'X4', 'S1', 'S2', 'S3', 'S4', 'RHS', 'RT'],
       pivotColIndex: 4,
       pivotCellCoord: { rowIndex: 1, colIndex: 4 },
       rows: [
         { bv: 'Z', cells: [0, 3.17, 0, -1.33, -0.33, 0, 0, 1.83, 15], ratio: '—', isZRow: true },
-        { bv: 'X3', cells: [0, -1.33, 1, 0.67, 0.67, 0, 0, -0.67, 0], ratio: '0 / 0.67 = 0 ★', isPivotRow: true },
-        { bv: 'S2', cells: [0, 0.17, 0, 1.67, -0.33, 1, 0, -0.17, 6], ratio: '6 / 1.67 = 3.59' },
-        { bv: 'S3', cells: [0, -3.83, 0, 2.17, 1.67, 0, 1, -3.17, 2], ratio: '2 / 2.17 = 0.92' },
-        { bv: 'X1', cells: [1, 3.5, 0, -0.5, -1.0, 0, 0, 1.5, 5], ratio: '— (a_ik < 0)' },
+        { bv: 'X3', cells: [0, -1.33, 1, 0.67, 0.67, 0, 0, -0.67, 0], ratio: '$0/0.67 = 0$ ★', isPivotRow: true },
+        { bv: 'S2', cells: [0, 0.17, 0, 1.67, -0.33, 1, 0, -0.17, 6], ratio: '$6/1.67 = 3.59$' },
+        { bv: 'S3', cells: [0, -3.83, 0, 2.17, 1.67, 0, 1, -3.17, 2], ratio: '$2/2.17 = 0.92$' },
+        { bv: 'X1', cells: [1, 3.5, 0, -0.5, -1.0, 0, 0, 1.5, 5], ratio: '— ($a_{ik} < 0$)' },
       ],
     },
+    walkthrough: [
+      {
+        titleAr: 'التكرار 0: الجدول الابتدائي واختيار المحور الأول',
+        explanationAr:
+          'للمسألة $\\max Z = 5x_1 + 4x_2$ تحت $6x_1+4x_2 \\le 24$ و $x_1+2x_2 \\le 6$: نبدأ بالأساسيين $(s_1, s_2)$. أكبر سالب في صف $Z$ هو $-5$ لـ $x_1$ (يدخل)، وأصغر نسبة موجبة هي $24/6 = 4$ فيخرج $s_1$.',
+        visual: {
+          kind: 'simplex',
+          captionAr: 'التكرار الابتدائي ($x_1$ يدخل، $s_1$ يخرج عند المحور $6$)',
+          headers: ['BV', 'x1', 'x2', 's1', 's2', 'RHS', 'RT'],
+          pivotColIndex: 1,
+          pivotCellCoord: { rowIndex: 1, colIndex: 1 },
+          rows: [
+            { bv: 'Z', cells: [-5, -4, 0, 0, 0], ratio: '—', isZRow: true },
+            { bv: 's1', cells: [6, 4, 1, 0, 24], ratio: '$24/6 = 4$ ★', isPivotRow: true },
+            { bv: 's2', cells: [1, 2, 0, 1, 6], ratio: '$6/1 = 6$' },
+          ],
+        },
+      },
+      {
+        titleAr: 'التكرار 1: تحديث الصفوف واختيار المحور الثاني',
+        explanationAr:
+          'بقسمة صف $s_1$ على $6$ وتصفير باقي عمود $x_1$ يصبح $Z = 20$. لا يزال معامل $x_2$ سالباً ($-2/3$)، فيدخل $x_2$ وأصغر نسبة هي $2/(4/3) = 3/2$ فيخرج $s_2$.',
+        visual: {
+          kind: 'simplex',
+          captionAr: 'التكرار 1 ($x_2$ يدخل، $s_2$ يخرج عند المحور $4/3$)',
+          headers: ['BV', 'x1', 'x2', 's1', 's2', 'RHS', 'RT'],
+          pivotColIndex: 2,
+          pivotCellCoord: { rowIndex: 2, colIndex: 2 },
+          rows: [
+            { bv: 'Z', cells: [0, '$-2/3$', '$5/6$', 0, 20], ratio: '—', isZRow: true },
+            { bv: 'x1', cells: [1, '$2/3$', '$1/6$', 0, 4], ratio: '$4 / (2/3) = 6$' },
+            { bv: 's2', cells: [0, '$4/3$', '$-1/6$', 1, 2], ratio: '$2 / (4/3) = 3/2$ ★', isPivotRow: true },
+          ],
+        },
+      },
+      {
+        titleAr: 'التكرار 2: الوصول للجدول الأمثل',
+        explanationAr:
+          'بعد التدوير الثاني تصبح جميع معاملات صف $Z$ غير سالبة ($\\ge 0$). الحل الأمثل: $x_1 = 3,\\; x_2 = 1.5$ وأقصى ربح $Z = 21$.',
+        visual: {
+          kind: 'simplex',
+          captionAr: 'الجدول الأمثل النهائي ($Z = 21$)',
+          headers: ['BV', 'x1', 'x2', 's1', 's2', 'RHS'],
+          rows: [
+            { bv: 'Z', cells: [0, 0, '$3/4$', '$1/2$', 21], isZRow: true },
+            { bv: 'x1', cells: [1, 0, '$1/4$', '$-1/2$', 3] },
+            { bv: 'x2', cells: [0, 1, '$-1/8$', '$3/4$', '$3/2$'] },
+          ],
+        },
+      },
+    ],
+    videos: [
+      { title: 'Lec 12 — Simplex Method', videoId: 'wz9N4otBH8Q' },
+      { title: 'Lec 13 — Simplex Method', videoId: 'TFBKjzJRJjE' },
+      { title: 'Lec 14 — Simplex Method', videoId: 'T90r3UZWpO0' },
+      { title: 'Lec 15 — Exam II Review', videoId: 'a2B9Xx_fn0s', isReview: true },
+      { title: 'Lec 16 — Exam II Review', videoId: 'xBmq4MNrDg0', isReview: true },
+    ],
   },
   {
     id: 'ch5',
@@ -211,86 +368,191 @@ export const CHAPTERS: ChapterMeta[] = [
     titleAr: 'نموذج النقل وطريقة MODI',
     titleEn: 'Transportation Model & MODI (u-v)',
     summaryAr:
-      'صياغة قيود العرض والطلب، موازنة الجدول بصف/عمود وهمي، إيجاد الحل الابتدائي بالركن الشمالي الغربي (NWCM)، واختبار الأمثلية بطريقة u-v وحلقات التحوير المغلقة.',
+      'صياغة قيود العرض والطلب، موازنة الجدول بصف/عمود وهمي، إيجاد الحل الابتدائي بالركن الشمالي الغربي ($\\text{NWCM}$)، واختبار الأمثلية بطريقة $u$-$v$ وحلقات التحوير المغلقة.',
     summaryEn:
-      'Formulate supply/demand constraints, balance surplus/shortage with dummy rows/columns, build an IBFS via North-West Corner Method (NWCM), and optimize via MODI u-v multipliers and closed loops.',
+      'Formulate supply/demand constraints, balance surplus/shortage with dummy rows/columns, build an IBFS via North-West Corner Method (NWCM), and optimize via MODI $u$-$v$ multipliers and closed loops.',
     ksuExamTipAr:
-      'تشكّل مسائل النقل نحو 35%–45% من الاختبار النهائي (40 سؤالاً) وتتكرر بصيغ ثابتة: قيد صف/عمود، قيمة x_ij بالركن الشمالي الغربي، حساب u_i و v_j و δ_ij، وتنفيذ حلقة تحوير واحدة مع مقدار التحسن في Z.',
+      'تتكرر أسئلة النقل في الاختبار النهائي بصيغ ثابتة: تحديد قيد صف/عمود، قيمة $x_{ij}$ بالركن الشمالي الغربي، حساب $u_i$ و $v_j$ و $\\delta_{ij}$، وتنفيذ حلقة تحوير واحدة مع مقدار التحسن في $Z$.',
     ksuExamTipEn:
-      'Transportation accounts for ~35–45% of Final MCQs with recurring stems: identifying a row/col LP constraint, NWCM cell values, MODI u_i/v_j/δ_ij, and performing one closed-loop improvement.',
+      'Transportation MCQs focus on LP row/col constraints, NWCM allocations, MODI $u_i/v_j/\\delta_{ij}$, and one closed-loop improvement.',
     warningBannerAr:
-      'تنبيه إشارة مهم جداً! الاختبارات الرسمية وشرائح المقرر الأساسية تعتمد δ_ij = u_i + v_j - c_ij (الأمثلية في التصغير عندما تكون جميع δ_ij <= 0، ويدخل أكبر δ_ij > 0). انتبه: توجد مذكرة إضافية (Infinity Examples) تستخدم الإشارة المعاكسة Δ_ij = c_ij - u_i - v_j = -δ_ij!',
+      'تنبيه إشارة مهم: الاختبارات الرسمية وشرائح المقرر تعتمد $\\delta_{ij} = u_i + v_j - c_{ij}$ (الأمثلية في التصغير عندما تكون كل $\\delta_{ij} \\le 0$، وتدخل أكبر $\\delta_{ij} > 0$). وتوجد مذكرة إضافية تستخدم الإشارة المعاكسة $\\Delta_{ij} = c_{ij} - u_i - v_j = -\\delta_{ij}$.',
     warningBannerEn:
-      'CRITICAL SIGN WARNING: Official KSU exams & Chapter 5 slides use δ_ij = u_i + v_j - c_ij (Min is optimal when all δ_ij <= 0; enter largest positive δ_ij). One supplementary PDF uses Δ_ij = c_ij - u_i - v_j = -δ_ij — this platform follows KSU’s official δ_ij exam convention!',
+      'SIGN CONVENTION ALERT: Official KSU exams use $\\delta_{ij} = u_i + v_j - c_{ij}$ (Min is optimal iff all $\\delta_{ij} \\le 0$).',
     checklistAr: [
-      'التأكد من التوازن: Σ a_i = Σ b_j (فائض عرض -> عمود وهمي بتكلفة 0؛ عجز عرض -> صف وهمي بتكلفة 0)',
-      'تطبيق الركن الشمالي الغربي NWCM والتحقق من عدد الخلايا المملوءة = m + n - 1 (وإضافة ε عند التلاشي)',
-      'حساب مضاعفات الصفوف والأعمدة u_i + v_j = c_ij للخلايا المملوءة بوضع u_1 = 0',
-      'حساب δ_ij = u_i + v_j - c_ij للفارغة، رسم الحلقة المغلقة (+/-) من أكبر قيمة موجبة δ*، وإيجاد θ = min(-)',
-      'تحويل مسألة تعظيم الربح إلى خسارة c\'_ij = P_max - p_ij، والتعامل مع المسارات المحظورة c_ij = ∞',
+      'التحقق من التوازن $\\sum a_i = \\sum b_j$ (فائض عرض $\\to$ عمود وهمي؛ عجز عرض $\\to$ صف وهمي بتكلفة $0$)',
+      'تطبيق الركن الشمالي الغربي والتحقق من عدد الخلايا المملوءة $= m + n - 1$ (مع إضافة $\\varepsilon$ عند التلاشي)',
+      'حساب مضاعفات $u_i + v_j = c_{ij}$ للخلايا المملوءة بوضع $u_1 = 0$',
+      'حساب $\\delta_{ij} = u_i + v_j - c_{ij}$ للفارغة ورسم الحلقة المغلقة $(+,-)$ وحساب $\\theta = \\min(-)$',
+      'تحويل مسألة التعظيم عبر $c\'_{ij} = P_{\\max} - p_{ij}$ واستبعاد المسارات المحظورة ($c_{ij} = \\infty$)',
     ],
     checklistEn: [
-      'Check balance Σ a_i = Σ b_j (surplus -> 0-cost dummy column; shortage -> 0-cost dummy row)',
-      'Apply North-West Corner Method (NWCM) and verify occupied cells = m + n - 1 (use ε if degenerate)',
-      'Solve u_1 = 0 and u_i + v_j = c_ij on occupied cells',
-      'Evaluate δ_ij = u_i + v_j - c_ij on empty cells; enter max δ_ij > 0, trace (+/-) loop with θ = min(-)',
-      'Handle Maximization via P_max - p_ij Loss Matrix, and prohibited routes c_ij = ∞ (excluded from MODI)',
+      'Check balance $\\sum a_i = \\sum b_j$',
+      'Apply NWCM and verify occupied cells $= m + n - 1$',
+      'Solve $u_1 = 0$ and $u_i + v_j = c_{ij}$',
+      'Evaluate $\\delta_{ij} = u_i + v_j - c_{ij}$ and trace $(+,-)$ loop',
+      'Handle Maximization via $P_{\\max} - p_{ij}$ and $\\infty$ routes',
     ],
     formulas: [
       {
-        labelAr: 'معادلات u-v واختبار الأمثلية الرسمي (δ_ij)',
-        labelEn: 'MODI Multipliers & Official Exam Optimality δ_ij',
+        labelAr: 'معادلات $u$-$v$ واختبار الأمثلية ($\\delta_{ij}$)',
+        labelEn: 'MODI Multipliers & Optimality Test $\\delta_{ij}$',
         tex: 'u_1 = 0, \\quad u_i + v_j = c_{ij} \\; (\\text{occupied}), \\qquad \\delta_{ij} = u_i + v_j - c_{ij} \\; (\\text{empty})',
-        noteAr: 'التصغير أمثل ⟺ كل δ_ij <= 0. التحسن في التكلفة = θ × δ*.',
-        noteEn: 'Min optimal iff all δ_ij <= 0. Cost reduction after 1 loop = θ × δ*.',
+        noteAr: 'التصغير أمثل $\\iff$ كل $\\delta_{ij} \\le 0$. والتحسن في التكلفة بعد حلقة واحدة $= \\theta \\times \\delta^*$.',
+        noteEn: 'Min optimal iff all $\\delta_{ij} \\le 0$. Reduction $= \\theta \\times \\delta^*$.',
       },
       {
-        labelAr: 'شرط عدم التلاشي والتحويل للتعظيم',
+        labelAr: 'شرط الخلايا الأساسية والتحويل للتعظيم',
         labelEn: 'Basic Cell Count & Max-to-Min Loss Matrix',
         tex: '\\#\\text{Basic Cells} = m + n - 1, \\qquad c\'_{ij} = P_{\\max} - p_{ij}',
       },
     ],
     concepts: [
       {
-        titleAr: 'خطوات حلقة التحوير المغلقة (Stepping-Stone / MODI Loop)',
+        titleAr: 'خطوات حلقة التحوير المغلقة (Closed Loop)',
         titleEn: 'Closed-Loop Pivoting Rules',
         bodyAr:
-          'تبدأ الحلقة عند الخلية الداخلة (+) وتتنقل أفقياً وعمودياً عبر خلايا أساسية مملوءة فقط مع تناوب الإشارات (+، -، +، -) حتى العودة للبداية. القيمة القصوى للتحويل θ هي أصغر تخصيص في الخلايا ذات الإشارة (-).',
+          'تبدأ الحلقة عند الخلية الفارغة الداخلة ($+$) وتنعطف $90^\\circ$ على خلايا أساسية مملوءة فقط مع تناوب الإشارات ($+, -, +, -$) حتى تغلق. وتكون $\\theta = \\min\\{\\text{allocations at } (-)\\}$.',
         bodyEn:
-          'Start at the entering empty cell (+), make strictly 90-degree orthogonal turns on occupied cells only, alternating (+, -, +, -) until closing back to the entering cell. Choose θ = min{allocations marked (-)}, add θ to (+) cells and subtract θ from (-) cells.',
+          'Start at entering cell $(+)$, turn $90^\\circ$ on occupied cells alternating $(+,-)$, set $\\theta = \\min(-)$.',
       },
     ],
-    workedVisual: {
-      kind: 'transportation',
-      captionAr: 'مثال اختبار فعلي (432): حل ابتدائي قبل دورة التحوير الأولى (δ_ij = u_i + v_j - c_ij)',
-      captionEn: 'Real KSU Exam (432 Q5): IBFS ready for 1 MODI iteration (δ_13 = +4 enters)',
-      rowLabels: ['S1', 'S2', 'S3'],
-      colLabels: ['D1', 'D2', 'D3'],
-      costs: [
-        [3, 5, 1],
-        [2, 3, 3],
-        [5, 4, 2],
-      ],
-      allocations: [
-        [15, null, null],
-        [5, 10, 10],
-        [null, null, 20],
-      ],
-      supply: [15, 25, 20],
-      demand: [20, 10, 30],
-      u: [0, -1, -2],
-      v: [3, 4, 4],
-      deltas: [
-        [null, -1, 3],
-        [null, null, null],
-        [-4, -2, null],
-      ],
-      loopMarks: [
-        ['-', null, '+'],
-        ['+', null, '-'],
-        [null, null, null],
-      ],
-    },
+    walkthrough: [
+      {
+        titleAr: 'الخطوة 1: إيجاد الحل الابتدائي بالركن الشمالي الغربي ($\\text{NWCM}$)',
+        explanationAr:
+          'في مثال اختبار 432 المتوازن ($\\sum a_i = \\sum b_j = 60$): نبدأ من أعلى اليسار $(S_1, D_1)$ ونوزع بالحد الأدنى بين العرض والطلب حتى نملأ $m+n-1 = 5$ خلايا بتكلفة مبدئية $Z = 155$.',
+        formulaTex: 'Z_{\\text{NWCM}} = 15(3) + 5(2) + 10(3) + 10(3) + 20(2) = 155',
+        visual: {
+          kind: 'transportation',
+          captionAr: 'الخطوة 1: التوزيع الابتدائي $\\text{NWCM}$ ($Z = 155$)',
+          rowLabels: ['S1', 'S2', 'S3'],
+          colLabels: ['D1', 'D2', 'D3'],
+          costs: [
+            [3, 5, 1],
+            [2, 3, 3],
+            [5, 4, 2],
+          ],
+          allocations: [
+            [15, null, null],
+            [5, 10, 10],
+            [null, null, 20],
+          ],
+          supply: [15, 25, 20],
+          demand: [20, 10, 30],
+        },
+      },
+      {
+        titleAr: 'الخطوة 2: حساب $u_i, v_j$ ومؤشرات $\\delta_{ij}$ ثم رسم الحلقة',
+        explanationAr:
+          'بوضع $u_1=0$ وحل $u_i+v_j=c_{ij}$ نحصل على $u=[0,-1,-2]$ و $v=[3,4,4]$. نجد $\\delta_{13} = 0+4-1 = +3 > 0$ فتدخل الخلية $(S_1, D_3)$ بإشارة ($+$)، وتتكون حلقة بأقل سالب $\\theta = \\min(15, 10) = 10$.',
+        formulaTex: '\\delta_{13} = u_1 + v_3 - c_{13} = 0 + 4 - 1 = +3 \\implies \\theta = \\min(15, 10) = 10',
+        visual: {
+          kind: 'transportation',
+          captionAr: 'الخطوة 2: اختبار MODI والحلقة المغلقة ($\\theta = 10$)',
+          rowLabels: ['S1', 'S2', 'S3'],
+          colLabels: ['D1', 'D2', 'D3'],
+          costs: [
+            [3, 5, 1],
+            [2, 3, 3],
+            [5, 4, 2],
+          ],
+          allocations: [
+            [15, null, null],
+            [5, 10, 10],
+            [null, null, 20],
+          ],
+          supply: [15, 25, 20],
+          demand: [20, 10, 30],
+          u: [0, -1, -2],
+          v: [3, 4, 4],
+          deltas: [
+            [null, -1, 3],
+            [null, null, null],
+            [-4, -2, null],
+          ],
+          loopMarks: [
+            ['-', null, '+'],
+            ['+', null, '-'],
+            [null, null, null],
+          ],
+        },
+      },
+      {
+        titleAr: 'الخطوة 3: الجدول بعد الدورة الأولى وإعادة اختبار MODI',
+        explanationAr:
+          'تنخفض التكلفة بمقدار $\\theta \\times \\delta_{13} = 10 \\times 3 = 30$ لتصبح $Z = 125$. عند إعادة حساب $u=[0,-1,1],\\; v=[3,4,1]$ نجد $\\delta_{32} = 1+4-4 = +1 > 0$ فتدخل $(S_3,D_2)$ بحلقة $\\theta = 5$.',
+        formulaTex: 'Z_1 = 155 - 30 = 125, \\qquad \\delta_{32} = +1 \\implies \\theta = \\min(10, 5, 20) = 5',
+        visual: {
+          kind: 'transportation',
+          captionAr: 'الخطوة 3: بعد التحسين الأول ($Z = 125$) والحلقة الثانية',
+          rowLabels: ['S1', 'S2', 'S3'],
+          colLabels: ['D1', 'D2', 'D3'],
+          costs: [
+            [3, 5, 1],
+            [2, 3, 3],
+            [5, 4, 2],
+          ],
+          allocations: [
+            [5, null, 10],
+            [15, 10, null],
+            [null, null, 20],
+          ],
+          supply: [15, 25, 20],
+          demand: [20, 10, 30],
+          u: [0, -1, 1],
+          v: [3, 4, 1],
+          deltas: [
+            [null, -1, null],
+            [null, null, -3],
+            [-1, 1, null],
+          ],
+          loopMarks: [
+            ['-', null, '+'],
+            ['+', '-', null],
+            [null, '+', '-'],
+          ],
+        },
+      },
+      {
+        titleAr: 'الخطوة 4: الحل الأمثل النهائي (جميع $\\delta_{ij} \\le 0$)',
+        explanationAr:
+          'بتحويل $\\theta = 5$ تصبح التكلفة $Z^* = 125 - 5(1) = 120$ وتصبح جميع قيم $\\delta_{ij} \\le 0$، إذن الحل أمثل تماماً.',
+        formulaTex: 'Z^* = 15(1) + 20(2) + 5(3) + 5(4) + 15(2) = 120',
+        visual: {
+          kind: 'transportation',
+          captionAr: 'الخطوة 4: الحل الأمثل ($Z^* = 120$ وجميع $\\delta_{ij} \\le 0$)',
+          rowLabels: ['S1', 'S2', 'S3'],
+          colLabels: ['D1', 'D2', 'D3'],
+          costs: [
+            [3, 5, 1],
+            [2, 3, 3],
+            [5, 4, 2],
+          ],
+          allocations: [
+            [null, null, 15],
+            [20, 5, null],
+            [null, 5, 15],
+          ],
+          supply: [15, 25, 20],
+          demand: [20, 10, 30],
+          u: [0, 0, 1],
+          v: [2, 3, 1],
+          deltas: [
+            [-1, -2, null],
+            [null, null, -2],
+            [-2, null, null],
+          ],
+        },
+      },
+    ],
+    videos: [
+      { title: 'Lec 17 — Transportation Problem', videoId: 'WSKcFQ5AoMs' },
+      { title: 'Lec 18 — Transportation Problem', videoId: 'XyXG_jTGJeI' },
+      { title: 'Lec 19 — Transportation Problem', videoId: '5HWfryCAojI' },
+      { title: 'Lec 20 — Transportation Problem', videoId: 'pE8AlKhbYW4' },
+      { title: 'Lec 30 — Final Review: Transportation', videoId: 'Q_YsuiaN5d0', isReview: true },
+    ],
   },
   {
     id: 'ch6',
@@ -298,26 +560,26 @@ export const CHAPTERS: ChapterMeta[] = [
     titleAr: 'نموذج التخصيص والطريقة الهنغارية',
     titleEn: 'Assignment Model & Hungarian Method',
     summaryAr:
-      'مسائل التخصيص المتوازنة وغير المتوازنة (n × n)، الصياغة الثنائية x_ij ∈ {0,1}، وتحويل التعظيم، والطريقة الهنغارية خطوة بخطوة.',
+      'مسائل التخصيص المتوازنة وغير المتوازنة ($n \\times n$)، الصياغة الثنائية $x_{ij} \\in \\{0,1\\}$، وتحويل التعظيم، والطريقة الهنغارية خطوة بخطوة.',
     summaryEn:
-      'Balanced and unbalanced (n x n) assignment models, binary LP formulation x_ij in {0,1}, Max-to-Min profit conversion, and the Hungarian Method step by step.',
+      'Balanced and unbalanced ($n \\times n$) assignment models, binary LP formulation $x_{ij} \\in \\{0,1\\}$, Max-to-Min profit conversion, and the Hungarian Method.',
     ksuExamTipAr:
-      'مصدران متكرران جداً في النهائي (ظهرا في 3 اختبارات سابقة على الأقل!): مصفوفة تكلفة 3×3 (8,7,10 / 7,11,6 / 10,13,5) ومصفوفة ربح 6×6 (عمال 1–6 × شوارع 1–6). تأكد من تطبيق المصفوفة الأصلية لحساب الربح/التكلفة النهائية!',
+      'من أكثر المسائل تكراراً في النهائي: مصفوفة تكلفة $3 \\times 3$ و مصفوفة ربح $6 \\times 6$ (عمال 1–6 $\\times$ شوارع 1–6 = $159$). احسب دائماً القيمة النهائية من المصفوفة الأصلية.',
     ksuExamTipEn:
-      'Guaranteed High-Yield Repeats (3+ past exams!): the 3x3 Cost Matrix (8,7,10 / 7,11,6 / 10,13,5) and the 6x6 Profit Matrix (Workers 1–6 x Ave 1–6). Always sum costs/profits from the ORIGINAL matrix!',
+      'Frequently repeated stems: $3 \\times 3$ Cost Matrix and $6 \\times 6$ Profit Matrix ($159$). Always sum costs/profits from the ORIGINAL matrix.',
     checklistAr: [
-      'كتابة قيود الصفوف والأعمدة Σ x_ij = 1 وشرط المتغيرات الثنائية 0 أو 1',
-      'توازن المصفوفة (إضافة صف/عمود أصفار إذا اختلفت الأبعاد) وتحويل التعظيم بطرح كل عنصر من أكبر رقم M',
+      'كتابة قيود الصفوف والأعمدة $\\sum x_{ij} = 1$ وشرط $x_{ij} \\in \\{0,1\\}$',
+      'توازن المصفوفة (إضافة صف/عمود أصفار) وتحويل التعظيم عبر $M - p_{ij}$',
       'طرح أصغر قيمة في كل صف ثم طرح أصغر قيمة في كل عمود',
-      'تغطية الأصفار بأقل عدد خطوط مستقيمة: إذا كان #Lines = n انتهينا، وإلا نحسب h = أصغر غير مغطى',
-      'تحديث h: طرح h من غير المغطاة، إضافة h للتقاطعات فقط، وبقاء المغطاة بخط واحد دون تغيير',
+      'تغطية الأصفار بأقل عدد خطوط مستقيمة: إذا كان $\\text{\\#Lines} = n$ انتهينا، وإلا نأخذ $h = \\min(\\text{uncovered})$',
+      'تحديث $h$: طرح $h$ من غير المغطى، إضافة $h$ للتقاطعات فقط، وثبات المغطى بخط واحد',
     ],
     checklistEn: [
-      'Write binary LP constraints: row sums = 1, col sums = 1, x_ij in {0, 1}',
-      'Balance unequal matrices with a 0-dummy row/col; convert Max profit via M - p_ij',
-      'Perform row reduction followed by column reduction',
-      'Cover all zeros with minimum horizontal/vertical lines: if lines = n stop; else pick h = min uncovered',
-      'Update matrix: subtract h from uncovered, add h to double-covered intersections, leave single-covered unchanged',
+      'Write binary LP constraints: row sums $= 1$, col sums $= 1$, $x_{ij} \\in \\{0, 1\\}$',
+      'Balance unequal matrices; convert Max profit via $M - p_{ij}$',
+      'Row reduction followed by column reduction',
+      'Cover zeros with min lines ($\\text{\\#Lines} = n \\implies$ optimal; else $h = \\min$ uncovered)',
+      'Subtract $h$ from uncovered, add $h$ at intersections, keep single-covered unchanged',
     ],
     formulas: [
       {
@@ -326,38 +588,100 @@ export const CHAPTERS: ChapterMeta[] = [
         tex: '\\sum_{j=1}^{n} x_{ij} = 1 \\; (\\forall i), \\qquad \\sum_{i=1}^{n} x_{ij} = 1 \\; (\\forall j), \\qquad x_{ij} \\in \\{0, 1\\}',
       },
       {
-        labelAr: 'تحويل التعظيم وقاعدة تعديل القيمة h',
-        labelEn: 'Maximization Transform & h-Adjustment',
+        labelAr: 'تحويل التعظيم وقاعدة تعديل القيمة $h$',
+        labelEn: 'Maximization Transform & $h$-Adjustment',
         tex: 'c\'_{ij} = M - p_{ij}, \\qquad h = \\min_{\\text{uncovered}} c_{ij} > 0',
       },
     ],
     concepts: [
       {
-        titleAr: 'فخ الاختبار الشائع في خطوة h والتخصيص النهائي',
-        titleEn: 'Classic Exam Traps: h-Step & Final Assignment',
+        titleAr: 'فخ الاختبار في خطوة $h$ والتخصيص النهائي',
+        titleEn: 'Classic Exam Traps: $h$-Step & Final Assignment',
         bodyAr:
-          'عند التعديل بقيمة h غالباً ما يغفل الطالب عن جمع h عند تقاطع خط أفقي مع خط عمودي! وكذلك عند وجود عدة أصفار يبدأ التخصيص بالصف أو العمود الذي يحتوي على صفر واحد فقط لتفادي التخصيص الخاطئ.',
+          'عند التعديل بقيمة $h$ لا تنسَ جمع $h$ عند تقاطع خطين! وعند التخصيص النهائي ابدأ دائماً بالصف أو العمود الذي يحوي صفراً وحيداً ثم اشطب الأصفار المتعارضة.',
         bodyEn:
-          'When adjusting by h, never forget to ADD h to cells lying at the intersection of two lines! For final assignment, always pick rows or columns with a single zero first, then cross out conflicting zeros.',
+          'Remember to ADD $h$ at line intersections. Assign rows/columns with a single zero first.',
       },
     ],
-    workedVisual: {
-      kind: 'assignment',
-      captionAr: 'مثال اختبار فعلي متكرر (432 و 1444): مصفوفة 3×3 للتكاليف الصغرى',
-      captionEn: 'Repeated KSU Exam Matrix (432 Q6 / 1444): Optimal Min Cost = 19',
-      rowLabels: ['Worker 1', 'Worker 2', 'Worker 3'],
-      colLabels: ['Job 1', 'Job 2', 'Job 3'],
-      matrix: [
-        [8, 7, 10],
-        [7, 11, 6],
-        [10, 13, 5],
-      ],
-      assignedCells: [
-        [0, 1],
-        [1, 0],
-        [2, 2],
-      ],
-    },
+    walkthrough: [
+      {
+        titleAr: 'الخطوة 1: المصفوفة الأصلية (نهائي 432)',
+        explanationAr:
+          'مصفوفة تكاليف متوازنة $3 \\times 3$ لتعيين 3 عمال على 3 مهام بأقل تكلفة.',
+        visual: {
+          kind: 'assignment',
+          captionAr: 'المصفوفة الأصلية ($3 \\times 3$ Min Cost)',
+          rowLabels: ['Worker 1', 'Worker 2', 'Worker 3'],
+          colLabels: ['Job 1', 'Job 2', 'Job 3'],
+          matrix: [
+            [8, 7, 10],
+            [7, 11, 6],
+            [10, 13, 5],
+          ],
+        },
+      },
+      {
+        titleAr: 'الخطوة 2: طرح أقل عنصر في كل صف (Row Reduction)',
+        explanationAr:
+          'أقل عنصر في الصف الأول $7$، والثاني $6$، والثالث $5$. نطرحها من كل صف لنحصل على صفر واحد على الأقل في كل صف.',
+        formulaTex: '\\min(R_1)=7, \\quad \\min(R_2)=6, \\quad \\min(R_3)=5',
+        visual: {
+          kind: 'assignment',
+          captionAr: 'بعد طرح أصغر قيمة من كل صف',
+          rowLabels: ['Worker 1', 'Worker 2', 'Worker 3'],
+          colLabels: ['Job 1', 'Job 2', 'Job 3'],
+          matrix: [
+            [1, 0, 3],
+            [1, 5, 0],
+            [5, 8, 0],
+          ],
+        },
+      },
+      {
+        titleAr: 'الخطوة 3: طرح أقل عنصر في كل عمود وتغطية الأصفار',
+        explanationAr:
+          'أقل عنصر في العمود الأول $1$، والعمودين الثاني والثالث $0$. بتغطية الأصفار بأقل عدد من الخطوط نحتاج $3$ خطوط ($3 = n$) إذن الحل الأمثل جاهز!',
+        visual: {
+          kind: 'assignment',
+          captionAr: 'بعد طرح العمود: يلزم $3$ خطوط للتغطية ($3 = n$)',
+          rowLabels: ['Worker 1', 'Worker 2', 'Worker 3'],
+          colLabels: ['Job 1', 'Job 2', 'Job 3'],
+          matrix: [
+            [0, 0, 3],
+            [0, 5, 0],
+            [4, 8, 0],
+          ],
+          coveredRows: [0, 1, 2],
+        },
+      },
+      {
+        titleAr: 'الخطوة 4: اختيار الأصفار وحساب التكلفة من الجدول الأصلي',
+        explanationAr:
+          'الصف 3 يحوي صفراً وحيداً في العمود 3 ($W_3 \\to J_3$)، فيبقى للعمود 1 ($W_2 \\to J_1$)، وللعمود 2 ($W_1 \\to J_2$). نجمع من المصفوفة الأصلية: $7 + 7 + 5 = 19$.',
+        formulaTex: 'Z^* = c_{12} + c_{21} + c_{33} = 7 + 7 + 5 = 19',
+        visual: {
+          kind: 'assignment',
+          captionAr: 'التخصيص الأمثل النهائي ($Z^* = 19$)',
+          rowLabels: ['Worker 1', 'Worker 2', 'Worker 3'],
+          colLabels: ['Job 1', 'Job 2', 'Job 3'],
+          matrix: [
+            [8, 7, 10],
+            [7, 11, 6],
+            [10, 13, 5],
+          ],
+          assignedCells: [
+            [0, 1],
+            [1, 0],
+            [2, 2],
+          ],
+        },
+      },
+    ],
+    videos: [
+      { title: 'Lec 21 — Assignment Problem', videoId: 'C5ieioPrtJc' },
+      { title: 'Lec 22 — Assignment Problem', videoId: 'r2C_YvsDKtQ' },
+      { title: 'Lec 31 — Final Review: Assignment', videoId: 'hqAEdtVVwAQ', isReview: true },
+    ],
   },
   {
     id: 'ch7',
@@ -367,34 +691,34 @@ export const CHAPTERS: ChapterMeta[] = [
     summaryAr:
       'تصنيف النقاط الحرجة (جذر، ثابتة، ساكنة، عظمى/صغرى محلية ومطلقة، سرج، انقلاب)، اختبار المشتقات العليا، والحل المباشر والتنصيف ونيوتن-رافسون.',
     summaryEn:
-      'Critical point taxonomy (root, fixed, stationary, local/global extrema, saddle, inflection), Higher-Order Derivative Test, Direct Method on [a,b], Bisection Method, and Newton-Raphson for roots and 1D optimization.',
+      'Critical point taxonomy (root, fixed, stationary, local/global extrema, saddle, inflection), Higher-Order Derivative Test, Direct Method, Bisection, and Newton-Raphson.',
     ksuExamTipAr:
-      'ملاحظة نطاق حاسمة: المقرر يشمل 3 طرق رقمية/تحليلية فقط في بُعد واحد: [1] الحل المباشر (مع مقارنة أطراف الفترة [a,b]!)، [2] التنصيف Bisection، [3] نيوتن-رافسون Newton-Raphson. (لا توجد طريقة القسمة الذهبية ولا فيبوناتشي).',
+      'نطاق الفصل يشمل 3 طرق فقط في بُعد واحد: (1) الحل المباشر مع أطراف الفترة $[a,b]$، (2) التنصيف ($\\text{Bisection}$)، (3) نيوتن-رافسون ($\\text{Newton-Raphson}$).',
     ksuExamTipEn:
-      'Strict Scope Note: Ch.8 covers ONLY 3 methods: [1] Direct Solution (stationary points in [a,b] + endpoints a, b), [2] Bisection, and [3] Newton-Raphson. Golden Section and Fibonacci are NOT part of OR 122!',
+      'Covers 3 methods only: Direct Solution on $[a,b]$, Bisection, and Newton-Raphson.',
     checklistAr: [
-      'التمييز الدقيق: الجذر f(x)=0، النقطة الثابتة f(x)=x، الساكنة f\'(x)=0، ومقارنة نقطة السرج بنقطة الانقلاب',
-      'تطبيق اختبار المشتقات العليا: أول مشتقة غير صفرية ذات رتبة n فردية => سرج/انقلاب؛ زوجية وموجبة => صغرى؛ زوجية وسالبة => عظمى',
-      'الحل المباشر على فترة [a,b]: حل f\'(x)=0، إبقاء الجذور داخل [a,b] فقط، ومقارنة قيم f عندها وعند الطرفين a و b',
-      'التنصيف للجذر (f=0, f(a)f(c)<0) وللأمثلية (f\'=0, |f\'(c)| <= ε)',
-      'نيوتن-رافسون للجذر x - f/f\' وللأمثلية x - f\'/f\'\' مع شرط التوقف <= ε',
+      'التمييز الدقيق: الجذر $f(x)=0$، النقطة الثابتة $f(x)=x$، الساكنة $f\'(x)=0$، ومقارنة السرج بالانقلاب',
+      'تطبيق اختبار المشتقات العليا: أول مشتقة غير صفرية $n$ فردية $\\implies$ سرج/انقلاب؛ زوجية موجبة $\\implies$ صغرى؛ زوجية سالبة $\\implies$ عظمى',
+      'الحل المباشر على $[a,b]$: حل $f\'(x)=0$، قبول الجذور داخل $[a,b]$ فقط، ومقارنة $f$ عندها وعند $a, b$',
+      'التنصيف للجذر ($f=0, f(a)f(c)<0$) وللأمثلية ($f\'=0, |f\'(c)| \\le \\varepsilon$)',
+      'نيوتن-رافسون للجذر $x - f/f\'$ وللأمثلية $x - f\'/f\'\'$ مع شرط التوقف $\\le \\varepsilon$',
     ],
     checklistEn: [
-      'Distinguish Root f(x)=0, Fixed Point f(x)=x, Stationary f\'(x)=0, Unimodal, Saddle vs Inflection (every saddle is inflection; converse false)',
-      'Higher-Order Derivative Test: first non-zero f^(n)(x0) -> n odd means saddle/inflection; n even & >0 means local min; n even & <0 means local max',
-      'Direct Method on [a,b]: find f\'(x)=0 inside [a,b], then evaluate f at interior stationary points AND endpoints a, b',
-      'Bisection: c=(a+b)/2; apply to f(x)=0 for roots or f\'(x)=0 for optimization until |f(c)|<=ε or |f\'(c)|<=ε',
-      'Newton-Raphson: x_{n+1} = x_n - f/f\' (roots) or x_n - f\'/f\'\' (optimization)',
+      'Distinguish Root $f(x)=0$, Fixed Point $f(x)=x$, Stationary $f\'(x)=0$, Saddle vs Inflection',
+      'Higher-Order Derivative Test: odd $n$ vs even $n$ ($>0$ min, $<0$ max)',
+      'Direct Method on $[a,b]$: interior $f\'(x)=0$ points AND endpoints $a, b$',
+      'Bisection stopping rule $|f(c)|\\le\\varepsilon$ or $|f\'(c)|\\le\\varepsilon$',
+      'Newton-Raphson $x_{n+1} = x_n - f/f\'$ or $x_n - f\'/f\'\'$',
     ],
     formulas: [
       {
-        labelAr: 'اختبار المشتقات العليا (Higher-Order Derivative Test)',
-        labelEn: 'Higher-Order Derivative Test at f\'(x0) = 0',
-        tex: '\\text{First } f^{(n)}(x_0) \\neq 0:\\; \\begin{cases} n \\text{ odd} &\\implies \\text{Saddle / Inflection} \\\\ n \\text{ even}, f^{(n)}>0 &\\implies \\text{Local Min} \\\\ n \\text{ even}, f^{(n)}<0 &\\implies \\text{Local Max} \\end{cases}',
+        labelAr: 'اختبار المشتقات العليا عند $f\'(x_0) = 0$',
+        labelEn: 'Higher-Order Derivative Test at $f\'(x_0) = 0$',
+        tex: '\\text{First } f^{(n)}(x_0) \\neq 0:\\; \\begin{cases} n \\text{ odd} &\\implies \\text{Saddle / Inflection} \\\\ n \\text{ even},\\; f^{(n)}>0 &\\implies \\text{Local Min} \\\\ n \\text{ even},\\; f^{(n)}<0 &\\implies \\text{Local Max} \\end{cases}',
       },
       {
-        labelAr: 'طريقة التنصيف (للأمثلية نطبقها على المشتقة f\')',
-        labelEn: 'Bisection for 1D Optimization (f\'(x) = 0)',
+        labelAr: 'طريقة التنصيف للأمثلية ($f\'(x) = 0$)',
+        labelEn: 'Bisection for 1D Optimization ($f\'(x) = 0$)',
         tex: 'c = \\frac{a+b}{2}, \\qquad \\text{stop if } |f\'(c)| \\le \\varepsilon, \\qquad f\'(a)f\'(c) < 0 \\implies b \\leftarrow c',
       },
       {
@@ -408,24 +732,70 @@ export const CHAPTERS: ChapterMeta[] = [
         titleAr: 'مبرهنة نقطة السرج مقابل نقطة الانقلاب',
         titleEn: 'Saddle Point vs Inflection Point Theorem',
         bodyAr:
-          'كل نقطة سرج هي بالضرورة نقطة انقلاب (لأن f\'(x0)=0 وتتغير الإشارة أو يتغير التقعر حولها دون عظمى أو صغرى)، بينما العكس غير صحيح دائماً فقد توجد نقطة انقلاب لا تساوي فيها المشتقة الأولى صفراً مثل f(x) = x^3 + x عند الصفر.',
+          'كل نقطة سرج هي بالضرورة نقطة انقلاب، بينما العكس غير صحيح دائماً فقد توجد نقطة انقلاب لا تساوي فيها المشتقة الأولى صفراً مثل $f(x) = x^3 + x$ عند $x = 0$.',
         bodyEn:
-          'Theorem (Ch.8): Every saddle point is an inflection point, whereas the converse is not necessarily true (an inflection point where f\'(x0) != 0, e.g., f(x) = x^3 + x at x=0, is an inflection point but NOT a saddle point).',
+          'Every saddle point is an inflection point, whereas the converse is false when $f\'(x_0) \\ne 0$ (e.g. $x^3+x$ at $0$).',
       },
     ],
-    workedVisual: {
-      kind: 'iteration',
-      method: 'bisection',
-      captionAr: 'تطبيق طريقة التنصيف لإيجاد صغرى f(x) = x^2 - 4x + 5 على [0, 3] مع ε = 0.25',
-      captionEn: 'Bisection on f\'(x) = 2x - 4 = 0 over [0, 3], tolerance ε = 0.25',
-      headers: ['Iter', 'a', 'b', 'c = (a+b)/2', 'f\'(a)', 'f\'(c)', '|f\'(c)| <= 0.25?'],
-      rows: [
-        [1, 0, 3, 1.5, -4, -1, 'No (-1)'],
-        [2, 1.5, 3, 2.25, -1, 0.5, 'No (0.5)'],
-        [3, 1.5, 2.25, 1.875, -1, -0.25, 'Yes (Stop!)'],
-      ],
-      stopRowIndex: 2,
-    },
+    walkthrough: [
+      {
+        titleAr: 'إعداد المسألة: التنصيف على $f(x) = x^2 - 4x + 5$',
+        explanationAr:
+          'نريد إيجاد الصغرى على $[0, 3]$ بدقة $\\varepsilon = 0.25$. نشتق أولاً: $f\'(x) = 2x - 4$. نتحقق من إشارة الطرفين: $f\'(0)=-4 < 0$ و $f\'(3)=+2 > 0$.',
+        formulaTex: 'f\'(x) = 2x - 4, \\qquad f\'(0) = -4 < 0, \\quad f\'(3) = 2 > 0',
+      },
+      {
+        titleAr: 'التكرار 1: المنتصف $c_1 = 1.5$',
+        explanationAr:
+          'نحسب $c_1 = (0+3)/2 = 1.5$ فنجد $f\'(1.5) = -1$. وبما أن $|-1| > 0.25$ لا نتوقف؛ وإشارة $f\'(1.5) < 0$ تساوي إشارة $f\'(0)$ فننقل الطرف الأيسر $a \\leftarrow 1.5$.',
+        visual: {
+          kind: 'iteration',
+          method: 'bisection',
+          captionAr: 'جدول التنصيف بعد التكرار الأول',
+          headers: ['Iter', '$a$', '$b$', '$c = \\frac{a+b}{2}$', "$f'(a)$", "$f'(c)$", '$|f\'(c)| \\le 0.25$?'],
+          rows: [[1, 0, 3, 1.5, -4, -1, 'No ($|-1|=1$)']],
+        },
+      },
+      {
+        titleAr: 'التكرار 2: المنتصف $c_2 = 2.25$',
+        explanationAr:
+          'على الفترة $[1.5, 3]$ يكون $c_2 = 2.25$ و $f\'(2.25) = +0.5 > 0.25$. إشارته موجبة عكس $f\'(1.5)$ فننقل الطرف الأيمن $b \\leftarrow 2.25$.',
+        visual: {
+          kind: 'iteration',
+          method: 'bisection',
+          captionAr: 'جدول التنصيف بعد التكرار الثاني',
+          headers: ['Iter', '$a$', '$b$', '$c = \\frac{a+b}{2}$', "$f'(a)$", "$f'(c)$", '$|f\'(c)| \\le 0.25$?'],
+          rows: [
+            [1, 0, 3, 1.5, -4, -1, 'No ($1$)'],
+            [2, 1.5, 3, 2.25, -1, 0.5, 'No ($0.5$)'],
+          ],
+        },
+      },
+      {
+        titleAr: 'التكرار 3: التوقف عند $c_3 = 1.875$',
+        explanationAr:
+          'على $[1.5, 2.25]$ نجد $c_3 = 1.875$ و $f\'(1.875) = -0.25$. تحقق الشرط $|f\'(1.875)| = 0.25 \\le 0.25$ فتتوقف الخوارزمية.',
+        visual: {
+          kind: 'iteration',
+          method: 'bisection',
+          captionAr: 'التوقف عند التكرار الثالث ($|f\'(1.875)| = 0.25 \\le 0.25$)',
+          headers: ['Iter', '$a$', '$b$', '$c = \\frac{a+b}{2}$', "$f'(a)$", "$f'(c)$", '$|f\'(c)| \\le 0.25$?'],
+          rows: [
+            [1, 0, 3, 1.5, -4, -1, 'No ($1$)'],
+            [2, 1.5, 3, 2.25, -1, 0.5, 'No ($0.5$)'],
+            [3, 1.5, 2.25, 1.875, -1, -0.25, 'Yes (Stop!)'],
+          ],
+          stopRowIndex: 2,
+        },
+      },
+    ],
+    videos: [
+      { title: 'Lec 23 — Nonlinear Programming', videoId: '81CkuyvrM6c' },
+      { title: 'Lec 24 — Nonlinear Programming', videoId: '0q4zWDSGRCc' },
+      { title: 'Lec 25 — Bisection Method', videoId: 'npTLqu6UGH8' },
+      { title: 'Lec 26 — Newton-Raphson', videoId: 'zRHQC2C7Ldk' },
+      { title: 'Lec 33 — Final Review: NLP', videoId: 'c4d1G_prqnM', isReview: true },
+    ],
   },
   {
     id: 'ch8',
@@ -433,114 +803,149 @@ export const CHAPTERS: ChapterMeta[] = [
     titleAr: 'نظرية القرار (اتخاذ القرار)',
     titleEn: 'Decision Theory',
     summaryAr:
-      'اختيار البديل الأمثل من مجموعة بدائل متاحة عبر ثلاث بيئات: تحت التأكد، تحت المخاطرة (EMV, EOL, EVPI, Most Likelihood)، وتحت عدم التأكد (Laplace, Optimistic, Pessimistic, Hurwicz, Savage).',
+      'اختيار البديل الأمثل عبر ثلاث بيئات: تحت التأكد، تحت المخاطرة ($\\text{EMV},\\; \\text{EOL},\\; \\text{EVPI},\\; \\text{Most Likelihood}$)، وتحت عدم التأكد ($\\text{Laplace},\\; \\text{Optimistic},\\; \\text{Pessimistic},\\; \\text{Hurwicz},\\; \\text{Savage}$).',
     summaryEn:
-      'Select the optimal alternative under three environments: Certainty, Risk (EMV/Expected Payoff, EOL, EVPI, Maximum Likelihood), and Uncertainty (Laplace, Maximax/Minimin, Maximin/Minimax, Hurwicz, and Savage Regret).',
+      'Select the optimal alternative under Certainty, Risk (EMV, EOL, EVPI, Maximum Likelihood), and Uncertainty (Laplace, Maximax/Minimin, Maximin/Minimax, Hurwicz, Savage).',
     ksuExamTipAr:
-      'ابدأ كل جدول قرار بتحديد نوعه (ربح Profit أم تكلفة Cost) وباتجاهه (هل البدائل صفوف أم أعمدة!). مسائل المحاضرة (مثل Ex4) واختبارات 452 و451 و432 و2021 تتكرر بالأرقام نفسها، ويمثّل الفصل نصيباً ضخماً في النهائي.',
+      'ابدأ كل جدول قرار بتحديد نوعه (ربح $\\text{Profit}$ أم تكلفة $\\text{Cost}$) وباتجاهه (هل البدائل صفوف أم أعمدة!). مسائل المحاضرة (مثل Ex4) واختبارات 452 و 451 و 432 و 2021 تتكرر كثيراً.',
     ksuExamTipEn:
-      'First check two things on every table: (1) Profit (Max) vs Cost (Min), and (2) whether Alternatives are Rows or Columns. Questions from the lecture notes and past finals (452, 451, 432, 2021) repeat verbatim or with probability parameters.',
+      'Check Profit vs Cost and Rows vs Columns before computing.',
     warningBannerAr:
-      'تنبيه 3 فخاخ رسمية في KSU: (1) في التكاليف تتبدّل القواعد: المتفائل Minimin، المتشائم Minimax، وجدول الندم يطرح منه أقل عمود (c_ij - min c_ij) ثم نختار أقل EOL/أقل Max. (2) في اختبارات 432 وبعض التمارين تكون البدائل أعمدة والحالات صفوفاً (اقرأ الرؤوس دائماً قبل الحساب). (3) عند إعطاء احتمالات في قسم المخاطرة فإن عبارة regret criterion تعني EOL (احسب EOL بالاحتمالات)، أما بدون احتمالات فتعني Savage Minimax Regret.',
+      'تنبيه 3 فخاخ مهمة: (1) في التكاليف تتبدل القواعد: المتفائل $\\text{Minimin}$، المتشائم $\\text{Minimax}$، والندم $c_{ij} - \\min_i c_{ij}$. (2) في اختبار 432 تكون البدائل أعمدة والحالات صفوفاً (اقرأ الرؤوس أولاً!). (3) عند وجود احتمالات فإن عبارة $\\text{regret criterion}$ تعني حساب $\\text{EOL}$، أما بدون احتمالات فتعني $\\text{Savage}$.',
     warningBannerEn:
-      'Three critical KSU traps: (a) Cost vs Profit rule-flipping: for Cost, Optimistic = Minimin, Pessimistic = Minimax, Opportunity Loss = c_ij - min_i c_ij, and Hurwicz minimizes alpha*min + (1-alpha)*max. (b) Table orientation: Final 452/451/2021 & Lectures put Alternatives in ROWS, whereas Final 432 & Tutorial Ex.1 put them in COLUMNS. (c) Terminology: under Risk (with probabilities given), "regret criterion" asks for minimum EOL; under Uncertainty (no probabilities), Savage minimizes the maximum regret.',
+      'Key pitfalls: (a) Cost reverses Optimistic/Pessimistic rules; (b) 432 puts Acts in columns; (c) Risk regret means EOL.',
     checklistAr: [
-      'تمييز جداول الربح (تعظيم Max) عن جداول التكلفة (تصغير Min) قبل أي عملية حسابية',
-      'تحديد اتجاه الجدول (البدائل صفوف أم أعمدة) عند حساب المتوسطات والندم',
-      'إتقان معايير عدم التأكد الخمسة: Laplace و Optimistic و Pessimistic و Hurwicz و Savage',
-      'إتقان معايير المخاطرة: Expected Payoff (EMV) و جدول الخسارة الضائعة EOL و Most Likelihood و EVPI',
-      'حساب فترة معامل التفاؤل alpha في Hurwicz وفترة الاحتمال p التي تُبقي بديلاً معيناً هو الأمثل',
+      'تمييز جداول الربح ($\\max$) عن جداول التكلفة ($\\min$) قبل البدء بالحساب',
+      'التأكد من اتجاه الجدول (البدائل صفوف أم أعمدة)',
+      'إتقان معايير عدم التأكد الخمسة: $\\text{Laplace},\\; \\text{Optimistic},\\; \\text{Pessimistic},\\; \\text{Hurwicz},\\; \\text{Savage}$',
+      'إتقان معايير المخاطرة: $\\text{EMV},\\; \\text{EOL},\\; \\text{Most Likelihood},\\; \\text{EVPI} = \\min\\text{EOL}$',
+      'حساب فترة معامل التفاؤل $\\alpha$ في هورويتز وفترة الاحتمال $p$ للأمثلية',
     ],
     checklistEn: [
-      'Check Profit (Max) vs Cost (Min) before applying any decision rule',
-      'Verify table orientation (Alternatives as rows vs columns) when slicing states of nature',
-      'Master all 5 Uncertainty criteria: Laplace, Optimistic, Pessimistic, Hurwicz, and Savage Regret',
-      'Master Risk criteria: Expected Payoff (EMV), Opportunity Loss / EOL, Most Likelihood, and EVPI = min EOL',
-      'Solve inequality intervals for Hurwicz alpha-ranges and state probability p-ranges',
+      'Check Profit vs Cost orientation',
+      'Verify Alternatives in rows vs columns',
+      'Master all 5 Uncertainty criteria',
+      'Master Risk criteria and $\\text{EVPI} = \\min\\text{EOL}$',
+      'Solve Hurwicz $\\alpha$-range and $p$-range inequalities',
     ],
     formulas: [
       {
-        labelAr: 'القيمة النقدية المتوقعة (تحت المخاطرة)',
+        labelAr: 'القيمة النقدية المتوقعة ($\\text{EMV}$ تحت المخاطرة)',
         labelEn: 'Expected Monetary Value / Expected Payoff (Risk)',
         tex: '\\text{EMV}(a_i) = E(a_i) = \\sum_{j=1}^{m} r_{ij}\\, p_j',
-        noteAr: 'نختار أكبر E(a_i) للربح، وأصغر E(a_i) للتكلفة.',
-        noteEn: 'Pick largest E(a_i) for Profit tables; smallest E(a_i) for Cost tables.',
+        noteAr: 'نختار أكبر $E(a_i)$ للربح، وأصغر $E(a_i)$ للتكلفة.',
+        noteEn: 'Pick largest $E(a_i)$ for Profit tables; smallest for Cost tables.',
       },
       {
-        labelAr: 'جدول الخسارة الضائعة / الندم وخسارة الفرصة المتوقعة (EOL)',
-        labelEn: 'Opportunity Loss L_{ij} & Expected Opportunity Loss (EOL)',
+        labelAr: 'جدول الخسارة الضائعة $L_{ij}$ وخسارة الفرصة المتوقعة ($\\text{EOL}$)',
+        labelEn: 'Opportunity Loss $L_{ij}$ & Expected Opportunity Loss (EOL)',
         tex: 'L_{ij} = \\begin{cases} \\max_i r_{ij} - r_{ij} & (\\text{Profit}) \\\\ c_{ij} - \\min_i c_{ij} & (\\text{Cost}) \\end{cases}, \\qquad \\text{EOL}(a_i) = \\sum_{j=1}^{m} L_{ij}\\, p_j',
-        noteAr: 'نختار دائماً البديل صاحب أقل EOL سواء للربح أو للتكلفة.',
-        noteEn: 'Always minimize EOL for both Profit and Cost matrices.',
+        noteAr: 'نختار دائماً البديل صاحب أقل $\\text{EOL}$ سواء للربح أو للتكلفة.',
+        noteEn: 'Always minimize $\\text{EOL}$ for both Profit and Cost matrices.',
       },
       {
-        labelAr: 'القيمة المتوقعة للمعلومة الكاملة (EVPI)',
+        labelAr: 'القيمة المتوقعة للمعلومة الكاملة ($\\text{EVPI}$)',
         labelEn: 'Expected Value of Perfect Information (EVPI)',
         tex: '\\text{EVPI} = |\\text{EPPI} - \\text{Opt EMV}| = \\min_i \\text{EOL}(a_i), \\quad \\text{EPPI} = \\sum_{j=1}^m p_j \\,(\\text{best payoff in } S_j)',
       },
       {
-        labelAr: 'معايير عدم التأكد: Laplace و Optimistic و Pessimistic',
+        labelAr: 'معايير عدم التأكد ($\\text{Laplace},\\; \\text{Optimistic},\\; \\text{Pessimistic}$)',
         labelEn: 'Uncertainty: Laplace, Optimistic & Pessimistic',
         tex: '\\text{Laplace: } E(a_i) = \\frac{1}{m}\\sum_{j=1}^m r_{ij}, \\quad \\text{Opt: } \\begin{cases}\\max_i\\max_j & (\\text{Profit})\\\\\\min_i\\min_j & (\\text{Cost})\\end{cases}, \\quad \\text{Pess: } \\begin{cases}\\max_i\\min_j & (\\text{Profit})\\\\\\min_i\\max_j & (\\text{Cost})\\end{cases}',
       },
       {
-        labelAr: 'معيار هورويتز (Hurwicz) بمعامل التفاؤل alpha',
-        labelEn: 'Hurwicz Criterion (0 <= alpha <= 1)',
-        tex: 'V(a_i) = \\begin{cases} \\alpha(\\max_j r_{ij}) + (1-\\alpha)(\\min_j r_{ij}) & \\text{(Profit: choose Max)} \\\\ \\alpha(\\min_j c_{ij}) + (1-\\alpha)(\\max_j c_{ij}) & \\text{(Cost: choose Min)} \\end{cases}',
+        labelAr: 'معيار هورويتز ($\\text{Hurwicz}$) بمعامل التفاؤل $\\alpha \\in [0,1]$',
+        labelEn: 'Hurwicz Criterion ($0 \\le \\alpha \\le 1$)',
+        tex: 'V(a_i) = \\begin{cases} \\alpha(\\max_j r_{ij}) + (1-\\alpha)(\\min_j r_{ij}) & (\\text{Profit: choose Max}) \\\\ \\alpha(\\min_j c_{ij}) + (1-\\alpha)(\\max_j c_{ij}) & (\\text{Cost: choose Min}) \\end{cases}',
       },
       {
         labelAr: 'معيار سافاج للندم (تحت عدم التأكد)',
         labelEn: 'Savage Minimax Regret Criterion (Uncertainty)',
         tex: '\\min_i \\left\\{ \\max_j L_{ij} \\right\\}',
-        noteAr: 'نكوّن جدول الخسارة الضائعة L_{ij} لكل حالة طبيعة، نأخذ أكبر ندم في كل بديل، ثم نختار البديل صاحب أصغر قيمة.',
-        noteEn: 'Build the Opportunity Loss matrix L_{ij}, take each alternative\'s worst regret, and choose the alternative with the minimum maximum regret.',
+        noteAr: 'نكوّن جدول الندم $L_{ij}$، ثم نأخذ أكبر قيمة في كل بديل، ثم نختار أقلها.',
+        noteEn: 'Build $L_{ij}$, take each alternative\'s max regret, and choose the minimum.',
       },
     ],
     concepts: [
       {
-        titleAr: 'المكونات الخمسة لنظرية القرار',
-        titleEn: 'Five Main Components of Decision Theory',
-        bodyAr:
-          'تتكوّن مسألة اتخاذ القرار من خمسة عناصر رئيسية: (1) متخذ القرار المسؤول عن اختيار البديل الأفضل، (2) البدائل أو الحلول الممكنة المتاحة، (3) الأحداث أو حالات الطبيعة الخارجة عن السيطرة، (4) عدم التأكد/الاحتمالات، و(5) جدول القرار أو مصفوفة العوائد.',
-        bodyEn:
-          'Per the lecture notes, Decision Theory selects the best alternative across five components: (1) Decision maker, (2) Alternatives (acts/strategies), (3) Events or states of nature, (4) Uncertainty, and (5) Decision table / payoff matrix.',
-      },
-      {
         titleAr: 'البيئات الثلاث لاتخاذ القرار ومعيار الاحتمال الأرجح',
         titleEn: 'Three Decision Environments & Maximum Likelihood',
         bodyAr:
-          '(1) تحت التأكد: حالة طبيعة واحدة معلومة مسبقاً (مثال تعيين الفنيين الثلاثة في Ex1). (2) تحت المخاطرة: توجد احتمالات لحالات الطبيعة وتُحل بـ EMV أو EOL أو Most Likelihood (الذي يركّز على حالة الطبيعة ذات أعلى احتمال ثم يختار أفضل ربح أو أقل تكلفة ضمنها فقط). (3) تحت عدم التأكد: لا توجد احتمالات ونطبق Laplace أو المتفائل أو المتشائم أو Hurwicz أو Savage.',
+          '(1) تحت التأكد: حالة طبيعة واحدة معلومة. (2) تحت المخاطرة: توجد احتمالات ونطبق $\\text{EMV}$ أو $\\text{EOL}$ أو $\\text{Most Likelihood}$ (نركز على العمود صاحب أكبر احتمال $p_j$ ونختار أفضل ربح أو أقل تكلفة ضمنه). (3) تحت عدم التأكد: بدون احتمالات ونطبق المعايير الخمسة.',
         bodyEn:
-          '(1) Under Certainty: full information, single known state (e.g., 3x3 technician repair assignment in Ex1). (2) Under Risk (probabilistic): solved using EMV, EOL, or Maximum Likelihood (which locates the single state of nature with the highest probability and picks the best payoff in that state alone). (3) Under Uncertainty: no probabilities known — solved with Laplace, Optimistic, Pessimistic, Hurwicz, or Savage.',
+          'Certainty (single known state), Risk (probabilistic: EMV, EOL, ML), and Uncertainty (Laplace, Optimistic, Pessimistic, Hurwicz, Savage).',
       },
       {
-        titleAr: 'مدى أمثلية معامل التفاؤل alpha أو الاحتمال p',
-        titleEn: 'Sensitivity Intervals for alpha (Hurwicz) & State Probability p',
+        titleAr: 'فترة معامل التفاؤل $\\alpha$ وفترة الاحتمال $p$',
+        titleEn: 'Sensitivity Intervals for $\\alpha$ & State Probability $p$',
         bodyAr:
-          'لإيجاد مدى قيم alpha (أو احتمال السطر الأول p) الذي يُبقي البديل A* هو الأفضل: نكتب دالة V(A_i) خطياً بدلالة alpha لكل بديل، ثم نُكوّن المتباينات V(A*) >= V(A_j) للربح أو V(A*) <= V(A_j) للتكلفة، ونأخذ تقاطع الفترات مع [0, 1].',
+          'نكتب $V(A_i)$ خطياً بدلالة $\\alpha$ (أو $p$)، ثم نحل متباينات تفوق البديل المطلوب $A^*$ على جميع منافسيه ($\\ge$ للربح أو $\\le$ للتكلفة) ونقاطعها مع $[0, 1]$.',
         bodyEn:
-          'To find the interval of alpha (Hurwicz) or probability p keeping alternative A* optimal: express V(A_i) linearly in alpha (or E(A_i) in p), solve V(A*) >= V(A_j) for Profit (or <= for Cost) against every competing alternative, and intersect with [0, 1].',
+          'Express $V(A_i)$ linearly in $\\alpha$ or $p$, solve inequalities against every competing row, and intersect with $[0, 1]$.',
       },
     ],
-    workedVisual: {
-      kind: 'decision',
-      tableType: 'profit',
-      rowHeaderLabel: 'Alt.',
-      colGroupLabel: 'State of nature',
-      rowLabels: ['a1', 'a2', 'a3'],
-      colLabels: ['S1', 'S2', 'S3'],
-      probabilities: [0.5, 0.3, 0.2],
-      values: [
-        [12, 8, 7],
-        [25, 10, -2],
-        [16.5, 8.5, 6.5],
-      ],
-      summaryColLabel: 'EMV',
-      summaryColValues: [9.8, 15.1, 12.1],
-      highlightRowIndex: 1,
-      captionAr: 'مثال المحاضرة المعتمد (Ex2 & Ex4): أرباح a2 تعطي أكبر EMV = 15.1 وأقل EOL = 1.8',
-      captionEn: 'Lecture Ex2 & Ex4 Payoff Matrix: a2 maximizes EMV (15.1) and minimizes EOL (1.8)',
-    },
+    walkthrough: [
+      {
+        titleAr: 'الخطوة 1: حساب $\\text{EMV}$ على جدول أرباح المحاضرة ($\\text{Ex.2}$)',
+        explanationAr:
+          'نضرب كل قيمة ربح في احتمال عمودها: $E(a_1) = 9.8$، $E(a_2) = 15.1$ (أكبر عائد متوقع)، $E(a_3) = 12.1$. إذن البديل الأفضل هو $a_2$.',
+        formulaTex: '\\text{EMV}(a_2) = 0.5(25) + 0.3(10) + 0.2(-2) = 15.1',
+        visual: {
+          kind: 'decision',
+          tableType: 'profit',
+          rowHeaderLabel: 'Alt.',
+          colGroupLabel: 'State of nature',
+          rowLabels: ['a1', 'a2', 'a3'],
+          colLabels: ['S1', 'S2', 'S3'],
+          probabilities: [0.5, 0.3, 0.2],
+          values: [
+            [12, 8, 7],
+            [25, 10, -2],
+            [16.5, 8.5, 6.5],
+          ],
+          summaryColLabel: '$\\text{EMV}$',
+          summaryColValues: [9.8, 15.1, 12.1],
+          highlightRowIndex: 1,
+          captionAr: 'مثال المحاضرة (Ex2): تعظيم $\\text{EMV} = 15.1$ عند $a_2$',
+        },
+      },
+      {
+        titleAr: 'الخطوة 2: بناء جدول الخسارة الضائعة $L_{ij}$ وحساب $\\text{EOL}$ ($\\text{Ex.4}$)',
+        explanationAr:
+          'لأن الجدول أرباح، نطرح كل خلية من أكبر قيمة في عمودها ($25, 10, 7$): فتصبح $L_{a_1}=(13,2,0)$، $L_{a_2}=(0,0,9)$، $L_{a_3}=(8.5,1.5,0.5)$. وبالضرب في الاحتمالات يكون $\\text{EOL}(a_2) = 1.8$ هو الأصغر.',
+        formulaTex: '\\text{EOL}(a_2) = 0.5(0) + 0.3(0) + 0.2(9) = 1.8 = \\text{EVPI}',
+        visual: {
+          kind: 'decision',
+          tableType: 'regret',
+          rowHeaderLabel: 'Alt.',
+          colGroupLabel: 'State of nature',
+          rowLabels: ['a1', 'a2', 'a3'],
+          colLabels: ['S1', 'S2', 'S3'],
+          probabilities: [0.5, 0.3, 0.2],
+          values: [
+            [13, 2, 0],
+            [0, 0, 9],
+            [8.5, 1.5, 0.5],
+          ],
+          summaryColLabel: '$\\text{EOL}$',
+          summaryColValues: [7.1, 1.8, 4.8],
+          highlightRowIndex: 1,
+          captionAr: 'مثال المحاضرة (Ex4): تصغير $\\text{EOL} = 1.8$ عند $a_2$',
+        },
+      },
+      {
+        titleAr: 'الخطوة 3: التحقق عبر $\\text{EPPI}$ و $\\text{EVPI}$',
+        explanationAr:
+          'العائد المتوقع مع المعلومة الكاملة هو $\\text{EPPI} = 0.5(25)+0.3(10)+0.2(7) = 16.9$، وبذلك يكون $\\text{EVPI} = 16.9 - 15.1 = 1.8$ مطابقاً تماماً لأقل $\\text{EOL}$.',
+        formulaTex: '\\text{EVPI} = 16.9 - 15.1 = 1.8 = \\min_i \\text{EOL}(a_i)',
+      },
+    ],
+    videos: [
+      { title: 'Lec 27 — Decision Theory', videoId: '3PsT86DyYiM' },
+      { title: 'Lec 28 — Decision Theory', videoId: 'mGv17284Ghg' },
+      { title: 'Lec 29 — Decision Theory', videoId: 'xXvOfEnwVR8' },
+      { title: 'Lec 32 — Final Review: Decision Theory', videoId: '_xDHMeX0ZeA', isReview: true },
+    ],
   },
 ];
 

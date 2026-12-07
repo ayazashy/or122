@@ -1,16 +1,17 @@
 import React from 'react';
 import type { IterationTableVisual } from '../../types';
-import { useProgressStore } from '../../store/useProgressStore';
+import { MathText } from '../MathText';
+import { formatMathToken } from '../../utils/mathFormat';
 
 export const IterationTable: React.FC<{ visual: IterationTableVisual }> = ({ visual }) => {
-  const { state } = useProgressStore();
-  const isAr = state.settings.lang === 'ar';
-  const caption = isAr ? visual.captionAr : visual.captionEn;
+  const caption = visual.captionAr ?? visual.captionEn;
 
   return (
     <div className="my-3 space-y-1.5">
       {caption && (
-        <div className="text-xs font-semibold text-indigo-800 dark:text-indigo-300">{caption}</div>
+        <div className="text-xs font-semibold text-indigo-800 dark:text-indigo-300">
+          <MathText text={caption} />
+        </div>
       )}
       <div dir="ltr" className="math-ltr w-full overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900">
         <table className="w-full min-w-max border-collapse text-center font-mono text-xs sm:text-sm">
@@ -18,7 +19,7 @@ export const IterationTable: React.FC<{ visual: IterationTableVisual }> = ({ vis
             <tr className="bg-indigo-900 text-white dark:bg-indigo-950">
               {visual.headers.map((h, idx) => (
                 <th key={idx} className="border border-indigo-800 px-3 py-2 font-bold">
-                  {h}
+                  <MathText text={formatMathToken(h)} />
                 </th>
               ))}
             </tr>
@@ -37,7 +38,11 @@ export const IterationTable: React.FC<{ visual: IterationTableVisual }> = ({ vis
                 >
                   {row.map((cell, cIdx) => (
                     <td key={cIdx} className="border border-slate-200 px-3 py-2 dark:border-slate-700">
-                      {cell}
+                      {typeof cell === 'string' && cell.includes('$') ? (
+                        <MathText text={cell} />
+                      ) : (
+                        cell
+                      )}
                     </td>
                   ))}
                 </tr>

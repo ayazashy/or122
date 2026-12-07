@@ -54,7 +54,6 @@ export const FinalSimulatorPage: React.FC<FinalSimulatorPageProps> = ({
   initialMode = 'final40',
 }) => {
   const { state, addExamAttempt } = useProgressStore();
-  const isAr = state.settings.lang === 'ar';
   const t = getText(state.settings.lang);
 
   const [mode, setMode] = useState<SimMode>(initialMode);
@@ -212,7 +211,7 @@ export const FinalSimulatorPage: React.FC<FinalSimulatorPageProps> = ({
           >
             <Play className="h-4 w-4" />
             <span>
-              {t.simulator.startBtn} ({targetCount} {isAr ? 'سؤالاً' : 'MCQs'})
+              {t.simulator.startBtn} ({targetCount} سؤالاً)
             </span>
           </button>
 
@@ -321,20 +320,24 @@ export const FinalSimulatorPage: React.FC<FinalSimulatorPageProps> = ({
                     <span>{isFlag ? t.simulator.flaggedBtn : t.simulator.flagBtn}</span>
                   </button>
                 </div>
-                {(isAr ? q.stemAr : q.stemEn) && (
-                  <MathText
-                    text={(isAr ? q.stemAr : q.stemEn) ?? ''}
-                    block
-                    className="text-xs text-slate-600 dark:text-slate-300"
-                  />
+                {(q.stemEn || q.stemAr) && (
+                  <div dir="ltr" className="math-ltr text-left">
+                    <MathText
+                      text={q.stemEn || q.stemAr || ''}
+                      block
+                      className="text-xs text-slate-600 dark:text-slate-300"
+                    />
+                  </div>
                 )}
                 {q.visual && <VisualRenderer visual={q.visual} />}
-                <MathText
-                  text={isAr ? q.promptAr : q.promptEn}
-                  block
-                  className="text-sm font-semibold text-slate-900 dark:text-white"
-                />
-                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                <div dir="ltr" className="math-ltr text-left">
+                  <MathText
+                    text={q.promptEn}
+                    block
+                    className="text-sm font-semibold text-slate-900 dark:text-white"
+                  />
+                </div>
+                <div dir="ltr" className="math-ltr grid grid-cols-1 gap-2 sm:grid-cols-2">
                   {q.options.map((opt) => {
                     const picked = answers[q.id] === opt.id;
                     return (
@@ -342,19 +345,16 @@ export const FinalSimulatorPage: React.FC<FinalSimulatorPageProps> = ({
                         key={opt.id}
                         type="button"
                         onClick={() => setAnswers((a) => ({ ...a, [q.id]: opt.id }))}
-                        className={`flex items-start gap-2 rounded-xl border p-2.5 text-start text-xs transition ${
+                        className={`flex items-start gap-2 rounded-xl border p-2.5 text-left text-xs transition ${
                           picked
                             ? 'border-indigo-600 bg-indigo-50 ring-1 ring-indigo-600 dark:bg-indigo-950/50'
                             : 'border-slate-200 bg-slate-50/60 hover:border-indigo-400 dark:border-slate-700 dark:bg-slate-800/50'
                         }`}
                       >
-                        <span
-                          dir="ltr"
-                          className="math-ltr font-mono font-extrabold text-indigo-700 dark:text-indigo-300"
-                        >
+                        <span className="font-mono font-extrabold text-indigo-700 dark:text-indigo-300">
                           {opt.id}
                         </span>
-                        <MathText text={isAr ? opt.textAr : opt.textEn} />
+                        <MathText text={opt.textEn} />
                       </button>
                     );
                   })}
@@ -414,8 +414,8 @@ export const FinalSimulatorPage: React.FC<FinalSimulatorPageProps> = ({
                             {stat.correct}/{stat.total} ({pct}%)
                           </span>
                         </div>
-                        <div className="mt-0.5 truncate text-[11px] text-slate-500 dark:text-slate-400">
-                          {isAr ? ch.titleAr : ch.titleEn}
+                        <div dir="ltr" className="math-ltr mt-0.5 truncate text-left text-[11px] text-slate-500 dark:text-slate-400">
+                          {ch.titleEn}
                         </div>
                       </div>
                     );
@@ -449,17 +449,18 @@ export const FinalSimulatorPage: React.FC<FinalSimulatorPageProps> = ({
                     </span>
                   </span>
                   <span className="font-mono">
-                    {isAr ? 'إجابتك:' : 'Yours:'} {picked ?? '—'} | {isAr ? 'الصحيح:' : 'Key:'}{' '}
-                    {q.correctOptionId}
+                    إجابتك: {picked ?? '—'} | الصحيح: {q.correctOptionId}
                   </span>
                 </div>
-                <MathText
-                  text={isAr ? q.promptAr : q.promptEn}
-                  block
-                  className="text-xs sm:text-sm font-medium"
-                />
+                <div dir="ltr" className="math-ltr text-left">
+                  <MathText
+                    text={q.promptEn}
+                    block
+                    className="text-xs sm:text-sm font-medium"
+                  />
+                </div>
                 <ol className="list-decimal list-inside space-y-1 text-xs text-slate-700 dark:text-slate-300">
-                  {(isAr ? q.stepsAr : q.stepsEn).map((st, sIdx) => (
+                  {q.stepsAr.map((st, sIdx) => (
                     <li key={sIdx}>
                       <MathText text={st} />
                     </li>

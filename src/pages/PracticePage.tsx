@@ -25,7 +25,6 @@ export const PracticePage: React.FC<PracticePageProps> = ({
   onlyHighYieldInit = false,
 }) => {
   const { state, setActiveBlock } = useProgressStore();
-  const isAr = state.settings.lang === 'ar';
   const t = getText(state.settings.lang);
 
   const [onlyHighYield, setOnlyHighYield] = useState(onlyHighYieldInit);
@@ -132,12 +131,13 @@ export const PracticePage: React.FC<PracticePageProps> = ({
             value={chapterFilter}
             onChange={(e) => onChangeChapterFilter(e.target.value as ChapterId | 'all')}
             aria-label={t.practice.filterChapter}
-            className="rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 font-semibold text-slate-800 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+            dir="ltr"
+            className="math-ltr rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-left font-semibold text-slate-800 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
           >
             <option value="all">{t.practice.allChapters}</option>
             {CHAPTERS.filter((c) => blockChapters.includes(c.id)).map((c) => (
               <option key={c.id} value={c.id}>
-                {c.code} — {isAr ? c.titleAr : c.titleEn}
+                {c.code} — {c.titleEn}
               </option>
             ))}
           </select>

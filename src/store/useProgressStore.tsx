@@ -7,6 +7,7 @@ import type {
   OptionLetter,
   QuestionStatus,
   ThemeMode,
+  UserProfile,
   UserProgressState,
 } from '../types';
 
@@ -15,10 +16,16 @@ const STORAGE_KEY = 'or122_study_state_v1';
 export function createInitialProgressState(): UserProgressState {
   return {
     version: 1,
+    profile: {
+      name: '',
+      goal: 'high_final',
+      onboarded: false,
+    },
     settings: {
       lang: 'ar',
       theme: 'light',
       activeBlock: 'all',
+      stepRevealMode: 'step',
     },
     questionProgress: {},
     chapterChecklist: {},
@@ -42,7 +49,14 @@ function loadState(): UserProgressState {
     return {
       ...base,
       ...parsed,
-      settings: { ...base.settings, ...(parsed.settings ?? {}) },
+      profile: { ...base.profile, ...(parsed.profile ?? {}) },
+      settings: {
+        ...base.settings,
+        ...(parsed.settings ?? {}),
+        lang: 'ar',
+        stepRevealMode:
+          parsed.settings?.stepRevealMode === 'all' ? 'all' : 'step',
+      },
       questionProgress: parsed.questionProgress ?? {},
       chapterChecklist: parsed.chapterChecklist ?? {},
       chapterNotes: parsed.chapterNotes ?? {},
@@ -104,6 +118,7 @@ function mergeStates(curr: UserProgressState, inc: UserProgressState): UserProgr
 
   return {
     ...curr,
+    profile: curr.profile.name ? curr.profile : (inc.profile ?? curr.profile),
     questionProgress: qp,
     chapterChecklist: cc,
     chapterNotes: cn,
@@ -125,6 +140,8 @@ interface ProgressContextValue {
   setLang: (lang: Lang) => void;
   setTheme: (theme: ThemeMode) => void;
   setActiveBlock: (block: BlockFilter) => void;
+  setProfile: (profile: Partial<UserProfile>) => void;
+  setStepRevealMode: (mode: 'step' | 'all') => void;
   recordAnswer: (qid: string, selected: OptionLetter, isCorrect: boolean) => void;
   toggleBookmark: (qid: string) => void;
   setQuestionNote: (qid: string, note: string) => void;
@@ -155,10 +172,10 @@ export const ProgressProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   useEffect(() => {
     const html = document.documentElement;
-    html.lang = state.settings.lang;
-    html.dir = state.settings.lang === 'ar' ? 'rtl' : 'ltr';
+    html.lang = 'ar';
+    html.dir = 'rtl';
     html.classList.toggle('dark', state.settings.theme === 'dark');
-  }, [state.settings.lang, state.settings.theme]);
+  }, [state.settings.theme]);
 
   const setLang = useCallback((lang: Lang) => {
     setState((s) => ({ ...s, settings: { ...s.settings, lang } }));
@@ -170,6 +187,20 @@ export const ProgressProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const setActiveBlock = useCallback((activeBlock: BlockFilter) => {
     setState((s) => ({ ...s, settings: { ...s.settings, activeBlock } }));
+  }, []);
+
+  const setProfile = useCallback((profile: Partial<UserProfile>) => {
+    setState((s) => ({
+      ...s,
+      profile: { ...s.profile, ...profile },
+    }));
+  }, []);
+
+  const setStepRevealMode = useCallback((stepRevealMode: 'step' | 'all') => {
+    setState((s) => ({
+      ...s,
+      settings: { ...s.settings, stepRevealMode },
+    }));
   }, []);
 
   const recordAnswer = useCallback(
@@ -340,6 +371,8 @@ export const ProgressProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         setLang,
         setTheme,
         setActiveBlock,
+        setProfile,
+        setStepRevealMode,
         recordAnswer,
         toggleBookmark,
         setQuestionNote,

@@ -180,7 +180,7 @@ export const CH7_NONLINEAR_QUESTIONS: McqQuestion[] = [
     visual: {
       kind: 'iteration',
       method: 'newton',
-      headers: ['n', 'x_n', "f'(x_n)", "f''(x_n)", 'x_{n+1}', "|f'(x_{n+1})|"],
+      headers: ['$n$', '$x_n$', "$f'(x_n)$", "$f''(x_n)$", '$x_{n+1}$', "$|f'(x_{n+1})|$"],
       rows: [
         [0, 1.5, 3.75, 9, 1.0833, 0.5206],
         [1, 1.0833, 0.5206, 6.4998, 1.0032, 0.0192],

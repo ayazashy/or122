@@ -40,7 +40,7 @@ export const Footer: React.FC<FooterProps> = ({ onStartPractice }) => {
     const url = window.location.origin + window.location.pathname;
     const shareData = {
       title: 'مقدمة في بحوث العمليات | OR 122',
-      text: 'منصة دراسة وتدريب تفاعلية لمقرر OR 122 بنظام البلوكات غير التراكمي ومحاكاة أسئلة الاختبارات السابقة.',
+      text: 'منصة دراسة وتدريب تفاعلية لمقرر OR 122 مع شروحات وبنك أسئلة ومحاكاة الاختبارات.',
       url,
     };
 

@@ -1,16 +1,17 @@
 import React from 'react';
 import type { SimplexTableauVisual } from '../../types';
-import { useProgressStore } from '../../store/useProgressStore';
+import { MathText } from '../MathText';
+import { formatMathToken } from '../../utils/mathFormat';
 
 export const SimplexTableau: React.FC<{ visual: SimplexTableauVisual }> = ({ visual }) => {
-  const { state } = useProgressStore();
-  const isAr = state.settings.lang === 'ar';
-  const caption = isAr ? visual.captionAr : visual.captionEn;
+  const caption = visual.captionAr ?? visual.captionEn;
 
   return (
     <div className="my-3 space-y-1.5">
       {caption && (
-        <div className="text-xs font-semibold text-indigo-800 dark:text-indigo-300">{caption}</div>
+        <div className="text-xs font-semibold text-indigo-800 dark:text-indigo-300">
+          <MathText text={caption} />
+        </div>
       )}
       <div dir="ltr" className="math-ltr w-full overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900">
         <table className="w-full min-w-max border-collapse text-center font-mono text-xs sm:text-sm">
@@ -25,7 +26,7 @@ export const SimplexTableau: React.FC<{ visual: SimplexTableauVisual }> = ({ vis
                       isPivotCol ? 'bg-amber-600 text-white' : ''
                     }`}
                   >
-                    {h}
+                    <MathText text={formatMathToken(h)} />
                   </th>
                 );
               })}
@@ -46,7 +47,7 @@ export const SimplexTableau: React.FC<{ visual: SimplexTableauVisual }> = ({ vis
                   }
                 >
                   <td className="border border-slate-200 bg-slate-100/80 px-2.5 py-1.5 font-bold text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white">
-                    {row.bv}
+                    <MathText text={formatMathToken(row.bv)} />
                   </td>
                   {row.cells.map((val, cOffset) => {
                     const colIdx = cOffset + 1;
@@ -65,13 +66,17 @@ export const SimplexTableau: React.FC<{ visual: SimplexTableauVisual }> = ({ vis
                               : 'text-slate-800 dark:text-slate-200'
                         }`}
                       >
-                        {val}
+                        {typeof val === 'string' && val.includes('$') ? (
+                          <MathText text={val} />
+                        ) : (
+                          val
+                        )}
                       </td>
                     );
                   })}
                   {hasRatio && (
                     <td className="border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-300">
-                      {row.ratio ?? '—'}
+                      {row.ratio ? <MathText text={row.ratio} /> : '—'}
                     </td>
                   )}
                 </tr>

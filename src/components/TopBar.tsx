@@ -1,5 +1,5 @@
 import React from 'react';
-import { Globe, Menu, Moon, Search, Sun, Upload } from 'lucide-react';
+import { Menu, Moon, Search, Sun, Upload, User } from 'lucide-react';
 import { getText } from '../i18n';
 import { useProgressStore } from '../store/useProgressStore';
 
@@ -7,6 +7,7 @@ interface TopBarProps {
   onOpenSidebar: () => void;
   onOpenSearch: () => void;
   onOpenBackup: () => void;
+  onOpenProfile: () => void;
   onGoDashboard: () => void;
 }
 
@@ -14,10 +15,12 @@ export const TopBar: React.FC<TopBarProps> = ({
   onOpenSidebar,
   onOpenSearch,
   onOpenBackup,
+  onOpenProfile,
   onGoDashboard,
 }) => {
-  const { state, setLang, setTheme } = useProgressStore();
+  const { state, setTheme } = useProgressStore();
   const t = getText(state.settings.lang);
+  const displayName = state.profile.name.trim();
 
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur dark:border-slate-800 dark:bg-slate-900/95">
@@ -73,6 +76,16 @@ export const TopBar: React.FC<TopBarProps> = ({
         <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
           <button
             type="button"
+            onClick={onOpenProfile}
+            title={t.topbar.profile}
+            className="flex max-w-[120px] items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2 py-1.5 sm:px-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+          >
+            <User className="h-3.5 w-3.5 shrink-0 text-indigo-700 dark:text-indigo-400" />
+            <span className="truncate">{displayName || t.topbar.profile}</span>
+          </button>
+
+          <button
+            type="button"
             onClick={onOpenBackup}
             title={t.topbar.backup}
             className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2 py-1.5 sm:px-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
@@ -93,15 +106,6 @@ export const TopBar: React.FC<TopBarProps> = ({
             ) : (
               <Moon className="h-4 w-4" />
             )}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setLang(state.settings.lang === 'ar' ? 'en' : 'ar')}
-            className="flex items-center gap-1 rounded-lg bg-indigo-700 px-2 py-1.5 sm:px-2.5 text-xs font-bold text-white hover:bg-indigo-800"
-          >
-            <Globe className="hidden sm:inline h-3.5 w-3.5" />
-            <span>{t.topbar.switchLang}</span>
           </button>
         </div>
       </div>

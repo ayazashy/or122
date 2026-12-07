@@ -48,6 +48,27 @@ export interface ConceptSection {
   bulletsEn?: string[];
 }
 
+export type UserGoalId = 'a_plus' | 'high_final' | 'pass_solid' | 'quick_review';
+
+export interface UserProfile {
+  name: string;
+  goal: UserGoalId;
+  onboarded: boolean;
+}
+
+export interface ChapterVideo {
+  title: string;
+  videoId: string;
+  isReview?: boolean;
+}
+
+export interface WalkthroughStep {
+  titleAr: string;
+  explanationAr: string;
+  formulaTex?: string;
+  visual?: QuestionVisual;
+}
+
 export interface ChapterMeta {
   id: ChapterId;
   code: string;
@@ -64,6 +85,8 @@ export interface ChapterMeta {
   formulas: FormulaItem[];
   concepts: ConceptSection[];
   workedVisual?: QuestionVisual;
+  walkthrough?: WalkthroughStep[];
+  videos?: ChapterVideo[];
 }
 
 export interface SimplexTableauVisual {
@@ -214,10 +237,12 @@ export interface StudyPlanState {
 
 export interface UserProgressState {
   version: 1;
+  profile: UserProfile;
   settings: {
     lang: Lang;
     theme: ThemeMode;
     activeBlock: BlockFilter;
+    stepRevealMode: 'step' | 'all';
   };
   questionProgress: Record<string, QuestionProgressEntry>;
   chapterChecklist: Record<string, number[]>;

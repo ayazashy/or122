@@ -229,9 +229,9 @@ export const CH4_SIMPLEX_QUESTIONS: McqQuestion[] = [
     isHighYield: true,
     mathVerified: true,
     promptAr:
-      'في $\\max Z = 107x_1 + x_2 + 2x_3$ بالصيغة القياسية: $14x_1+x_2-6x_3+3x_4=7$، $16x_1+0.5x_2-6x_3+s_1=5$، $3x_1-x_2-x_3+s_2=0$ ($x_i,s_i \\ge 0$): ما عدد المتغيرات غير الأساسية، وبعد وضع $x_1$ أساسياً بدلاً من $x_4$ وظهور جميع معاملات $x_3$ غير موجبة ($\le 0$) في عمودها ذي القيمة السالبة في صف Z، ماذا نستنتج؟',
+      'في $\\max Z = 107x_1 + x_2 + 2x_3$ بالصيغة القياسية: $14x_1+x_2-6x_3+3x_4=7$، $16x_1+0.5x_2-6x_3+s_1=5$، $3x_1-x_2-x_3+s_2=0$ ($x_i,s_i \\ge 0$): ما عدد المتغيرات غير الأساسية، وبعد وضع $x_1$ أساسياً بدلاً من $x_4$ وظهور جميع معاملات $x_3$ غير موجبة ($\\le 0$) في عمودها ذي القيمة السالبة في صف $Z$، ماذا نستنتج؟',
     promptEn:
-      'For standard LPP $\\max Z = 107x_1+x_2+2x_3$ with 3 equations in 6 variables ($x_1..x_4, s_1, s_2$): how many non-basic variables exist, and if $x_3$ enters ($-642/14$? Wait: Row-0 negative) while all pivot column entries are $\\le 0$, what happens?',
+      'For standard LPP $\\max Z = 107x_1+x_2+2x_3$ with 3 equations in 6 variables ($x_1..x_4, s_1, s_2$): how many non-basic variables exist, and if an entering column ($x_3$, negative Row-0 entry) has all entries $\\le 0$, what happens?',
     options: [
       { id: 'A', textAr: '$3$ متغيرات غير أساسية، والحل الأمثل غير محدود (Unbounded)', textEn: '$3$ non-basic variables; solution is Unbounded' },
       { id: 'B', textAr: '$2$ غير أساسية، والحل وحيد $Z=749$', textEn: '$2$ NBVs; unique $Z=749$' },
@@ -260,7 +260,7 @@ export const CH4_SIMPLEX_QUESTIONS: McqQuestion[] = [
     promptAr:
       'للبرنامج الخطي $\\min Z = 2x_1 - 6x_2 + 4x_3$ بشرط $3$ قيود $\\le$ ($3x_1-x_2+3x_3\\le 7,\\; -2x_1+4x_2\\le 12,\\; -4x_1+3x_2+5x_3\\le 10$): بعد التحويل للصيغة القياسية، ما عدد المتغيرات غير الأساسية والأساسية والحلول الأساسية الممكن حسابها $\\binom{n}{m}$؟',
     promptEn:
-      'Convert $\\min Z = 2x_1-6x_2+4x_3$ with 3 constraints ($\le$) into standard form. Find number of Non-Basic Vars, Basic Vars, and total Basic Solutions $\\binom{n}{m}$:',
+      'Convert $\\min Z = 2x_1-6x_2+4x_3$ with 3 constraints ($\\le$) into standard form. Find number of Non-Basic Vars, Basic Vars, and total Basic Solutions $\\binom{n}{m}$:',
     options: [
       { id: 'A', textAr: 'غير الأساسية $=3$، الأساسية $=3$، الحلول الأساسية $=20$', textEn: 'NBVs $=3$, BVs $=3$, Basic Solutions $=20$' },
       { id: 'B', textAr: 'غير الأساسية $=4$، الأساسية $=2$، الحلول $=15$', textEn: 'NBVs $=4$, BVs $=2$, Basic Solutions $=15$' },
@@ -338,7 +338,7 @@ export const CH4_SIMPLEX_QUESTIONS: McqQuestion[] = [
     correctOptionId: 'A',
     stepsAr: [
       'يدخل $x_1$ ($-20$). النسب: $50/3=16.7$, $10/1=10$ (الأصغر، يخرج $s_2$), $20/1=20 \\implies Z = 20(10) = 200$.',
-      'بعد التبديل يصبح $x_2$ ذا معامل سالب في صف Z وكل معاملات عمود $x_2$ الباقية $\\le 0$ ($\le 0$) $\\implies$ غير محدود!',
+      'بعد التبديل يصبح $x_2$ ذا معامل سالب في صف $Z$ وكل معاملات عمود $x_2$ الباقية $\\le 0$ $\\implies$ غير محدود!',
     ],
     stepsEn: [
       'Iter 1 brings $x_1=10$ into basis giving $Z=200$; next step finds $x_2$ has negative Row-0 coeff and all column entries $\\le 0 \\implies$ Unbounded.',

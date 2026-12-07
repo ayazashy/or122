@@ -12,6 +12,7 @@ import type { ActiveTab } from '../types';
 import { getText } from '../i18n';
 import { useProgressStore } from '../store/useProgressStore';
 import { TERM_BLOCKS } from '../data/termBlocks';
+import { CHAPTERS } from '../data/chapters';
 
 interface NavShellProps {
   activeTab: ActiveTab;
@@ -29,7 +30,6 @@ export const NavShell: React.FC<NavShellProps> = ({
   children,
 }) => {
   const { state, setActiveBlock } = useProgressStore();
-  const isAr = state.settings.lang === 'ar';
   const t = getText(state.settings.lang);
 
   const items: { id: ActiveTab; label: string; icon: React.ReactNode }[] = [
@@ -64,9 +64,9 @@ export const NavShell: React.FC<NavShellProps> = ({
         );
       })}
 
-      {/* Quick Non-Cumulative Block Switcher inside Sidebar */}
+      {/* Quick Exam Filter inside Sidebar */}
       <div className="mt-4 border-t border-slate-200 pt-3 dark:border-slate-800">
-        <div className="mb-2 flex items-center gap-1.5 px-2 text-[11px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+        <div className="mb-2 flex items-center gap-1.5 px-2 text-[11px] font-bold tracking-wide text-slate-500 dark:text-slate-400">
           <Layers className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
           <span>{t.termBadge}</span>
         </div>
@@ -84,7 +84,7 @@ export const NavShell: React.FC<NavShellProps> = ({
             }`}
           >
             <span>{t.blocks.all}</span>
-            <span className="font-mono text-[11px]">7 Ch</span>
+            <span dir="ltr" className="math-ltr font-mono text-[11px]">{CHAPTERS.length} Ch</span>
           </button>
           {TERM_BLOCKS.map((blk) => {
             const selected = state.settings.activeBlock === blk.id;
@@ -105,7 +105,7 @@ export const NavShell: React.FC<NavShellProps> = ({
                 }`}
               >
                 <span className="truncate">
-                  {isAr ? blk.titleAr : blk.titleEn}
+                  <span dir="ltr" className="math-ltr">{blk.titleEn}</span>
                   {blk.isPriority ? ' ⭐' : ''}
                 </span>
                 <span dir="ltr" className="math-ltr shrink-0 font-mono text-[10px] opacity-80">

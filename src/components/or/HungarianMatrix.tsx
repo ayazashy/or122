@@ -1,11 +1,9 @@
 import React from 'react';
 import type { HungarianMatrixVisual } from '../../types';
-import { useProgressStore } from '../../store/useProgressStore';
+import { MathText } from '../MathText';
 
 export const HungarianMatrix: React.FC<{ visual: HungarianMatrixVisual }> = ({ visual }) => {
-  const { state } = useProgressStore();
-  const isAr = state.settings.lang === 'ar';
-  const caption = isAr ? visual.captionAr : visual.captionEn;
+  const caption = visual.captionAr ?? visual.captionEn;
 
   const coveredRowSet = new Set(visual.coveredRows ?? []);
   const coveredColSet = new Set(visual.coveredCols ?? []);
@@ -17,22 +15,18 @@ export const HungarianMatrix: React.FC<{ visual: HungarianMatrixVisual }> = ({ v
     <div className="my-3 space-y-1.5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         {caption && (
-          <div className="text-xs font-semibold text-indigo-800 dark:text-indigo-300">{caption}</div>
+          <div className="text-xs font-semibold text-indigo-800 dark:text-indigo-300">
+            <MathText text={caption} />
+          </div>
         )}
         <div className="flex items-center gap-1.5">
           {visual.hValue !== undefined && (
             <span dir="ltr" className="math-ltr rounded-full bg-amber-100 px-2 py-0.5 font-mono text-[11px] font-bold text-amber-900 dark:bg-amber-950/70 dark:text-amber-300">
-              h = {visual.hValue}
+              <MathText text={`$h = ${visual.hValue}$`} />
             </span>
           )}
           <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
-            {visual.isMaximization
-              ? isAr
-                ? 'مصفوفة أرباح (Max)'
-                : 'Profit Matrix (Max)'
-              : isAr
-                ? 'مصفوفة تكاليف (Min)'
-                : 'Cost Matrix (Min)'}
+            {visual.isMaximization ? 'مصفوفة أرباح (Max)' : 'مصفوفة تكاليف (Min)'}
           </span>
         </div>
       </div>

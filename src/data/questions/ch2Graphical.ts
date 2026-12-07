@@ -303,7 +303,7 @@ export const CH2_GRAPHICAL_QUESTIONS: McqQuestion[] = [
       'Unboundedness upward does not stop minimization: evaluating boundary vertices gives minimum $7200$ at $(4, 12)$.',
     ],
     trapAr: 'لا تخلط بين "منطقة غير محدودة" و"حل غير محدود"! منطقة مفتوحة لأعلى مع Min Z تعطي حلاً منتهياً عادياً.',
-    trapEn: 'Unbounded region != unbounded solution when minimizing positive costs.',
+    trapEn: 'Unbounded region $\\ne$ unbounded solution when minimizing positive costs.',
     tags: ['graphical', 'unbounded'],
   },
   {

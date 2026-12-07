@@ -8,33 +8,29 @@ import { useProgressStore } from '../store/useProgressStore';
 
 export const PlanPage: React.FC = () => {
   const { state, setStudyPlanTarget, toggleStudyPlanTask } = useProgressStore();
-  const isAr = state.settings.lang === 'ar';
   const t = getText(state.settings.lang);
 
   const block = getBlockById(state.studyPlan.targetBlock);
   const days = state.studyPlan.daysUntilExam;
 
   const schedule = React.useMemo(() => {
-    const tasks: { id: string; titleAr: string; titleEn: string }[] = block.chapters.flatMap((cid) => {
+    const tasks: { id: string; titleAr: string }[] = block.chapters.flatMap((cid) => {
       const ch = CHAPTER_BY_ID[cid];
       return [
         {
           id: `${block.id}-${cid}-concepts`,
-          titleAr: `مراجعة المفاهيم والقوانين: ${ch.code} (${ch.titleAr})`,
-          titleEn: `Review concepts & formulas: ${ch.code} (${ch.titleEn})`,
+          titleAr: `مراجعة المفاهيم والقوانين: ${ch.code} (${ch.titleEn})`,
         },
         {
           id: `${block.id}-${cid}-drills`,
-          titleAr: `حل جميع أسئلة ${ch.code} مع التركيز على الأسئلة المتكررة`,
-          titleEn: `Solve all ${ch.code} MCQs & repeated exam drills`,
+          titleAr: `حل أسئلة ${ch.code} (${ch.titleEn}) مع التركيز على المتكرر`,
         },
       ];
     });
 
     tasks.push({
       id: `${block.id}-mock`,
-      titleAr: `إجراء محاكاة موقوتة كاملة لـ ${block.titleAr} ومراجعة الأخطاء`,
-      titleEn: `Take full timed mock for ${block.titleEn} & review mistakes`,
+      titleAr: `إجراء محاكاة موقوتة لـ ${block.titleAr} ومراجعة الأخطاء`,
     });
 
     const buckets: { day: number; items: typeof tasks }[] = Array.from({ length: days }, (_, i) => ({
@@ -77,7 +73,10 @@ export const PlanPage: React.FC = () => {
                       : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
                   }`}
                 >
-                  {isAr ? blk.titleAr : blk.titleEn}
+                  {blk.titleAr}{' '}
+                  <span dir="ltr" className="math-ltr font-mono text-[11px] opacity-80">
+                    ({blk.titleEn})
+                  </span>
                   {blk.isPriority ? ' ⭐' : ''}
                 </button>
               ))}
@@ -103,9 +102,7 @@ export const PlanPage: React.FC = () => {
           <Flame className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
           <span>
             <strong>{t.plan.priorityNote}:</strong>{' '}
-            {isAr
-              ? `${block.titleAr} كتلة غير تراكمية تشمل فقط (${block.chapters.map((c) => CHAPTER_BY_ID[c].code).join(' + ')}).`
-              : `${block.titleEn} is non-cumulative and covers strictly (${block.chapters.map((c) => CHAPTER_BY_ID[c].code).join(' + ')}).`}
+            {`${block.titleAr} يشمل الفصول (${block.chapters.map((c) => CHAPTER_BY_ID[c].code).join(' + ')}).`}
           </span>
         </div>
       </div>
@@ -135,7 +132,7 @@ export const PlanPage: React.FC = () => {
                       <Square className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
                     )}
                     <span className={done ? 'line-through text-slate-400' : 'text-slate-800 dark:text-slate-200'}>
-                      {isAr ? task.titleAr : task.titleEn}
+                      {task.titleAr}
                     </span>
                   </button>
                 );

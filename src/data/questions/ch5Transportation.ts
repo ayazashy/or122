@@ -988,7 +988,7 @@ export const CH5_TRANSPORTATION_QUESTIONS: McqQuestion[] = [
     promptAr:
       'باستخدام $\\delta_{ij} = u_i + v_j - c_{ij}$ للحل المعطى أعلاه، هل الحل أمثل وما قيمة دالة الهدف المثلى؟',
     promptEn:
-      'Checking MODI ($\delta_{ij} = u_i + v_j - c_{ij}$) on the table above, is this solution optimal and what is its total cost?',
+      'Checking MODI ($\\delta_{ij} = u_i + v_j - c_{ij}$) on the table above, is this solution optimal and what is its total cost?',
     options: [
       { id: 'A', textAr: 'أمثل، التكلفة $= 1060$', textEn: 'Optimal, cost $= 1060$' },
       { id: 'B', textAr: 'غير أمثل، التكلفة $= 1060$', textEn: 'Non-optimal, cost $= 1060$' },

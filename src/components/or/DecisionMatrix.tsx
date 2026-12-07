@@ -1,32 +1,28 @@
 import React from 'react';
 import type { DecisionMatrixVisual } from '../../types';
-import { useProgressStore } from '../../store/useProgressStore';
+import { MathText } from '../MathText';
+import { formatMathToken } from '../../utils/mathFormat';
 
 const BADGE_STYLES: Record<
   DecisionMatrixVisual['tableType'],
-  { ar: string; en: string; cls: string }
+  { label: string; cls: string }
 > = {
   profit: {
-    ar: 'مصفوفة أرباح · ربح (Max)',
-    en: 'PROFIT / Payoff (Max)',
+    label: 'مصفوفة أرباح · Profit (Max)',
     cls: 'bg-emerald-100 text-emerald-900 dark:bg-emerald-950/70 dark:text-emerald-300',
   },
   cost: {
-    ar: 'مصفوفة تكاليف · تكلفة (Min)',
-    en: 'COST (Min)',
+    label: 'مصفوفة تكاليف · Cost (Min)',
     cls: 'bg-rose-100 text-rose-900 dark:bg-rose-950/70 dark:text-rose-300',
   },
   regret: {
-    ar: 'جدول الندم / الخسارة الضائعة (Min)',
-    en: 'OPPORTUNITY LOSS / Regret (Min)',
+    label: 'جدول الندم · Opportunity Loss (Min)',
     cls: 'bg-amber-100 text-amber-900 dark:bg-amber-950/70 dark:text-amber-300',
   },
 };
 
 export const DecisionMatrix: React.FC<{ visual: DecisionMatrixVisual }> = ({ visual }) => {
-  const { state } = useProgressStore();
-  const isAr = state.settings.lang === 'ar';
-  const caption = isAr ? visual.captionAr : visual.captionEn;
+  const caption = visual.captionAr ?? visual.captionEn;
   const badge = BADGE_STYLES[visual.tableType];
 
   const rowHeader = visual.rowHeaderLabel ?? 'Alternatives';
@@ -37,10 +33,12 @@ export const DecisionMatrix: React.FC<{ visual: DecisionMatrixVisual }> = ({ vis
     <div className="my-3 space-y-1.5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         {caption && (
-          <div className="text-xs font-semibold text-indigo-800 dark:text-indigo-300">{caption}</div>
+          <div className="text-xs font-semibold text-indigo-800 dark:text-indigo-300">
+            <MathText text={caption} />
+          </div>
         )}
         <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${badge.cls}`}>
-          {isAr ? badge.ar : badge.en}
+          {badge.label}
         </span>
       </div>
 
@@ -66,7 +64,7 @@ export const DecisionMatrix: React.FC<{ visual: DecisionMatrixVisual }> = ({ vis
                     className="border border-indigo-800 bg-amber-900/70 px-3 py-1.5 font-bold text-amber-200"
                     rowSpan={hasProbs ? 3 : 2}
                   >
-                    {visual.summaryColLabel}
+                    <MathText text={visual.summaryColLabel!} />
                   </th>
                 )}
               </tr>
@@ -77,7 +75,7 @@ export const DecisionMatrix: React.FC<{ visual: DecisionMatrixVisual }> = ({ vis
               )}
               {visual.colLabels.map((c, j) => (
                 <th key={j} className="border border-indigo-800 px-3 py-2 font-bold">
-                  {c}
+                  <MathText text={formatMathToken(c)} />
                 </th>
               ))}
               {!visual.colGroupLabel && hasSummary && (
@@ -85,28 +83,21 @@ export const DecisionMatrix: React.FC<{ visual: DecisionMatrixVisual }> = ({ vis
                   className="border border-indigo-800 bg-amber-900/70 px-3 py-2 font-bold text-amber-200"
                   rowSpan={hasProbs ? 2 : 1}
                 >
-                  {visual.summaryColLabel}
+                  <MathText text={visual.summaryColLabel!} />
                 </th>
               )}
             </tr>
             {hasProbs && (
               <tr className="bg-indigo-50 text-indigo-950 dark:bg-indigo-950/40 dark:text-indigo-200">
-                {!visual.colGroupLabel && (
-                  <th className="border border-slate-200 px-3 py-1 text-[11px] font-bold dark:border-slate-700">
-                    Prob. P(S)
-                  </th>
-                )}
-                {visual.colGroupLabel && (
-                  <th className="border border-slate-200 px-3 py-1 text-[11px] font-bold dark:border-slate-700">
-                    Prob.
-                  </th>
-                )}
+                <th className="border border-slate-200 px-3 py-1 text-[11px] font-bold dark:border-slate-700">
+                  <MathText text="$P(S)$" />
+                </th>
                 {visual.probabilities!.map((p, j) => (
                   <td
                     key={j}
                     className="border border-slate-200 px-3 py-1 text-[11px] font-bold dark:border-slate-700"
                   >
-                    {p}
+                    <MathText text={formatMathToken(p)} />
                   </td>
                 ))}
               </tr>
@@ -125,14 +116,18 @@ export const DecisionMatrix: React.FC<{ visual: DecisionMatrixVisual }> = ({ vis
                   }
                 >
                   <th className="border border-slate-200 bg-slate-50 px-3 py-2 font-bold text-slate-900 dark:border-slate-700 dark:bg-slate-800/80 dark:text-white">
-                    {rLabel}
+                    <MathText text={formatMathToken(rLabel)} />
                   </th>
                   {visual.values[i]?.map((val, j) => (
                     <td
                       key={j}
                       className="border border-slate-200 px-3 py-2 dark:border-slate-700"
                     >
-                      {val}
+                      {typeof val === 'string' && val.includes('$') ? (
+                        <MathText text={val} />
+                      ) : (
+                        val
+                      )}
                     </td>
                   ))}
                   {hasSummary && (

@@ -7,6 +7,7 @@ import { TopBar } from './components/TopBar';
 import { NavShell } from './components/NavShell';
 import { Footer } from './components/Footer';
 import { BackupModal } from './components/BackupModal';
+import { OnboardingModal } from './components/OnboardingModal';
 import { SearchModal } from './components/SearchModal';
 import { DashboardPage } from './pages/DashboardPage';
 import { StudyPage } from './pages/StudyPage';
@@ -15,7 +16,7 @@ import { FinalSimulatorPage } from './pages/FinalSimulatorPage';
 import { PlanPage } from './pages/PlanPage';
 
 export default function App() {
-  const { setActiveBlock } = useProgressStore();
+  const { state, setActiveBlock } = useProgressStore();
 
   const [activeTab, setActiveTab] = useState<ActiveTab>('dashboard');
   const [selectedChapter, setSelectedChapter] = useState<ChapterId>('ch5');
@@ -29,6 +30,7 @@ export default function App() {
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [backupOpen, setBackupOpen] = useState(false);
+  const [onboardingOpen, setOnboardingOpen] = useState(!state.profile.onboarded);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -80,6 +82,7 @@ export default function App() {
         onOpenSidebar={() => setMobileSidebarOpen(true)}
         onOpenSearch={() => setSearchOpen(true)}
         onOpenBackup={() => setBackupOpen(true)}
+        onOpenProfile={() => setOnboardingOpen(true)}
         onGoDashboard={() => setActiveTab('dashboard')}
       />
 
@@ -99,6 +102,7 @@ export default function App() {
               onGoStudyBlock={handleGoStudyBlock}
               onGoPracticeBlock={handleGoPracticeBlock}
               onGoSimulator={handleGoSimulator}
+              onOpenProfile={() => setOnboardingOpen(true)}
             />
           )}
 
@@ -159,6 +163,8 @@ export default function App() {
       />
 
       <BackupModal open={backupOpen} onClose={() => setBackupOpen(false)} />
+
+      <OnboardingModal open={onboardingOpen} onClose={() => setOnboardingOpen(false)} />
     </div>
   );
 }
