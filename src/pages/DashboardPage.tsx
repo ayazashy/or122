@@ -9,12 +9,11 @@ import {
   GraduationCap,
   Info,
   Layers,
-  Target,
 } from 'lucide-react';
 import type { ChapterId, ExamBlockId, McqQuestion } from '../types';
-import { GOAL_OPTIONS, getText } from '../i18n';
+import { getText } from '../i18n';
 import { CHAPTER_BY_ID } from '../data/chapters';
-import { TERM_BLOCKS } from '../data/termBlocks';
+import { TERM_BLOCKS, getBlockById } from '../data/termBlocks';
 import { REPEAT_CLUSTERS } from '../data/questions';
 import { useProgressStore } from '../store/useProgressStore';
 import { MathText } from '../components/MathText';
@@ -57,8 +56,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
   }, [questions, state.questionProgress, state.examHistory.length]);
 
   const studentName = state.profile.name.trim();
-  const goalInfo =
-    GOAL_OPTIONS.find((g) => g.id === state.profile.goal) ?? GOAL_OPTIONS[1];
+  const targetBlock = getBlockById(state.studyPlan.targetBlock);
 
   return (
     <div className="space-y-5">
@@ -68,8 +66,14 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
           <div className="max-w-2xl space-y-2">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-bold text-amber-300">
-                <Target className="h-3.5 w-3.5" />
-                <span>{goalInfo.title}</span>
+                <Award className="h-3.5 w-3.5" />
+                <span>
+                  الاختبار القادم:{' '}
+                  <span dir="ltr" className="math-ltr font-mono">
+                    {targetBlock.titleEn}
+                  </span>{' '}
+                  · متبقي {state.studyPlan.daysUntilExam} أيام
+                </span>
               </span>
               <button
                 type="button"

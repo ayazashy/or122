@@ -1,11 +1,4 @@
-import type { Lang, UserGoalId } from './types';
-
-export const GOAL_OPTIONS: { id: UserGoalId; title: string; sub: string }[] = [
-  { id: 'a_plus', title: 'درجة A+ وإتقان شامل', sub: 'فهم جميع المسائل وتكرارات الاختبارات' },
-  { id: 'high_final', title: 'درجة عالية في النهائي (+35/40)', sub: 'التركيز على فصول النهائي والأسئلة المتكررة' },
-  { id: 'pass_solid', title: 'فهم الأساسيات واجتياز المقرر', sub: 'تأسيس المفاهيم الأساسية خطوة بخطوة' },
-  { id: 'quick_review', title: 'مراجعة سريعة للأسئلة المتكررة', sub: 'تدريب مكثف على نماذج الاختبارات السابقة' },
-];
+import type { Lang } from './types';
 
 export const I18N = {
   ar: {
@@ -39,7 +32,7 @@ export const I18N = {
       heroTitlePrefix: 'أهلاً',
       heroTitleFallback: 'مقرر OR 122 — بحوث العمليات',
       heroSub: 'متابعة التقدم، المفاهيم الأساسية، وبنك أسئلة الاختبارات السابقة.',
-      editProfileBtn: 'الاسم والهدف',
+      editProfileBtn: 'إعدادات المذاكرة',
       statsSolved: 'الأسئلة المتقنة',
       statsTotal: 'إجمالي الأسئلة',
       statsRepeats: 'المتكررة بالاختبارات',
@@ -74,7 +67,13 @@ export const I18N = {
     },
     study: {
       title: 'تعلم المفهوم والقوانين',
-      subtitle: 'شروحات، قوانين معتمدة، وأمثلة تفاعلية خطوة بخطوة باللغة الإنجليزية للمصطلحات',
+      subtitle: 'اختر "تأسيس من الصفر" لفهم القصة والمتغيرات والسبب، أو "مراجعة سريعة" للقوانين والأمثلة',
+      modeScratch: 'تأسيس من الصفر',
+      modeSummary: 'مراجعة سريعة',
+      contextTitle: 'ما هي المسألة؟ (السياق الواقعي)',
+      partsTitle: 'مكونات المسألة (المتغيرات، الهدف، القيود)',
+      whyTitle: 'لماذا تعمل هذه الطريقة؟ (الفهم قبل الحفظ)',
+      howTitle: 'كيف نطبقها خطوة بخطوة؟',
       videosTitle: 'شروحات الفيديو — أ. السعودي (YouTube)',
       videosPlaylistBtn: 'فتح القائمة كاملة',
       videosReviewBadge: 'مراجعة اختبار',

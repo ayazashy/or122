@@ -33,6 +33,10 @@ export default function App() {
   const [onboardingOpen, setOnboardingOpen] = useState(!state.profile.onboarded);
 
   useEffect(() => {
+    trackEvent('page_view', { tab: activeTab, course: 'or122' });
+  }, [activeTab]);
+
+  useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();

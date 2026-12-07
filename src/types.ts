@@ -48,12 +48,23 @@ export interface ConceptSection {
   bulletsEn?: string[];
 }
 
-export type UserGoalId = 'a_plus' | 'high_final' | 'pass_solid' | 'quick_review';
+export type ExplanationMode = 'scratch' | 'summary';
 
 export interface UserProfile {
   name: string;
-  goal: UserGoalId;
   onboarded: boolean;
+}
+
+export interface FoundationPart {
+  termEn: string;
+  meaningAr: string;
+}
+
+export interface ChapterFoundation {
+  contextAr: string;
+  parts: FoundationPart[];
+  whyAr: string;
+  howStepsAr: string[];
 }
 
 export interface ChapterVideo {
@@ -80,6 +91,7 @@ export interface ChapterMeta {
   ksuExamTipEn: string;
   warningBannerAr?: string;
   warningBannerEn?: string;
+  foundation: ChapterFoundation;
   checklistAr: string[];
   checklistEn: string[];
   formulas: FormulaItem[];
@@ -243,6 +255,7 @@ export interface UserProgressState {
     theme: ThemeMode;
     activeBlock: BlockFilter;
     stepRevealMode: 'step' | 'all';
+    explanationMode: ExplanationMode;
   };
   questionProgress: Record<string, QuestionProgressEntry>;
   chapterChecklist: Record<string, number[]>;

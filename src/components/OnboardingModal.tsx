@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { Award, CheckCircle2, GraduationCap, Sparkles, Target, User } from 'lucide-react';
-import type { ExamBlockId, UserGoalId } from '../types';
-import { GOAL_OPTIONS } from '../i18n';
+import { Award, BookOpenCheck, Calendar, GraduationCap, Sparkles, User } from 'lucide-react';
+import type { ExamBlockId, ExplanationMode } from '../types';
 import { TERM_BLOCKS } from '../data/termBlocks';
 import { useProgressStore } from '../store/useProgressStore';
 import { trackEvent } from '../utils/analytics';
@@ -12,18 +11,26 @@ interface OnboardingModalProps {
 }
 
 export const OnboardingModal: React.FC<OnboardingModalProps> = ({ open, onClose }) => {
-  const { state, setProfile, setStudyPlanTarget } = useProgressStore();
+  const { state, setProfile, setStudyPlanTarget, setExplanationMode } = useProgressStore();
   const [name, setName] = useState(state.profile.name);
-  const [goal, setGoal] = useState<UserGoalId>(state.profile.goal);
   const [targetBlock, setTargetBlock] = useState<ExamBlockId>(state.studyPlan.targetBlock);
+  const [days, setDays] = useState(state.studyPlan.daysUntilExam);
+  const [expMode, setExpMode] = useState<ExplanationMode>(state.settings.explanationMode);
 
   useEffect(() => {
     if (open) {
       setName(state.profile.name);
-      setGoal(state.profile.goal);
       setTargetBlock(state.studyPlan.targetBlock);
+      setDays(state.studyPlan.daysUntilExam);
+      setExpMode(state.settings.explanationMode);
     }
-  }, [open, state.profile.name, state.profile.goal, state.studyPlan.targetBlock]);
+  }, [
+    open,
+    state.profile.name,
+    state.studyPlan.targetBlock,
+    state.studyPlan.daysUntilExam,
+    state.settings.explanationMode,
+  ]);
 
   if (!open) return null;
 
@@ -31,11 +38,16 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({ open, onClose 
     e.preventDefault();
     setProfile({
       name: name.trim(),
-      goal,
       onboarded: true,
     });
-    setStudyPlanTarget(targetBlock, state.studyPlan.daysUntilExam);
-    trackEvent('onboarding_completed', { goal, targetBlock, hasName: Boolean(name.trim()) });
+    setStudyPlanTarget(targetBlock, days);
+    setExplanationMode(expMode);
+    trackEvent('onboarding_completed', {
+      targetBlock,
+      days,
+      explanationMode: expMode,
+      hasName: Boolean(name.trim()),
+    });
     onClose();
   };
 
@@ -62,10 +74,10 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({ open, onClose 
           </div>
           <div>
             <h2 id="onboarding-title" className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
-              أهلاً بك في منصة OR 122
+              إعدادات المذاكرة — OR 122
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              حدّد اسمك وهدفك لحفظ تقدمك وتخصيص لوحة المذاكرة على جهازك
+              يُحفظ اسمك وإعدادات خطتك وتقدمك تلقائياً على هذا الجهاز
             </p>
           </div>
         </div>
@@ -90,50 +102,11 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({ open, onClose 
           />
         </div>
 
-        {/* Goal */}
-        <div className="space-y-1.5">
-          <div className="flex items-center gap-1.5 text-xs font-bold text-slate-800 dark:text-slate-200">
-            <Target className="h-3.5 w-3.5 text-amber-600" />
-            <span>هدفك في المقرر</span>
-          </div>
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-            {GOAL_OPTIONS.map((opt) => {
-              const selected = goal === opt.id;
-              return (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => setGoal(opt.id)}
-                  className={`flex items-start gap-2 rounded-xl border p-2.5 text-start transition ${
-                    selected
-                      ? 'border-indigo-600 bg-indigo-50 ring-1 ring-indigo-600 dark:bg-indigo-950/50'
-                      : 'border-slate-200 bg-slate-50/70 hover:border-indigo-300 dark:border-slate-800 dark:bg-slate-800/50'
-                  }`}
-                >
-                  <CheckCircle2
-                    className={`mt-0.5 h-4 w-4 shrink-0 ${
-                      selected ? 'text-indigo-700 dark:text-indigo-400' : 'text-slate-300 dark:text-slate-600'
-                    }`}
-                  />
-                  <div>
-                    <div className="text-xs font-extrabold text-slate-900 dark:text-white">
-                      {opt.title}
-                    </div>
-                    <div className="text-[11px] text-slate-500 dark:text-slate-400">
-                      {opt.sub}
-                    </div>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
         {/* Next Exam Block */}
         <div className="space-y-1.5">
           <div className="flex items-center gap-1.5 text-xs font-bold text-slate-800 dark:text-slate-200">
             <Award className="h-3.5 w-3.5 text-indigo-600" />
-            <span>الاختبار القادم</span>
+            <span>الاختبار القادم (لتجهيز خطة المذاكرة)</span>
           </div>
           <div className="grid grid-cols-3 gap-2">
             {TERM_BLOCKS.map((blk) => {
@@ -158,6 +131,74 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({ open, onClose 
                 </button>
               );
             })}
+          </div>
+        </div>
+
+        {/* Days Remaining */}
+        <div className="space-y-1.5">
+          <label
+            htmlFor="onboarding-days-input"
+            className="flex items-center justify-between text-xs font-bold text-slate-800 dark:text-slate-200"
+          >
+            <span className="flex items-center gap-1.5">
+              <Calendar className="h-3.5 w-3.5 text-indigo-600" />
+              <span>عدد الأيام المتبقية للاختبار</span>
+            </span>
+            <span className="rounded-md bg-indigo-50 px-2 py-0.5 font-mono text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300">
+              {days} {days === 1 ? 'يوم' : 'أيام'}
+            </span>
+          </label>
+          <input
+            id="onboarding-days-input"
+            type="range"
+            min={1}
+            max={14}
+            value={days}
+            onChange={(e) => setDays(Number(e.target.value))}
+            className="w-full accent-indigo-700"
+          />
+        </div>
+
+        {/* Explanation Mode Preference */}
+        <div className="space-y-1.5">
+          <div className="flex items-center gap-1.5 text-xs font-bold text-slate-800 dark:text-slate-200">
+            <BookOpenCheck className="h-3.5 w-3.5 text-indigo-600" />
+            <span>أسلوب الشرح المفضل في صفحة تعلم المفهوم</span>
+          </div>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <button
+              type="button"
+              onClick={() => setExpMode('scratch')}
+              className={`rounded-xl border p-2.5 text-start transition ${
+                expMode === 'scratch'
+                  ? 'border-indigo-600 bg-indigo-50 ring-1 ring-indigo-600 dark:bg-indigo-950/50'
+                  : 'border-slate-200 bg-slate-50/70 hover:border-indigo-300 dark:border-slate-800 dark:bg-slate-800/50'
+              }`}
+            >
+              <div className="text-xs font-extrabold text-slate-900 dark:text-white">
+                تأسيس من الصفر
+              </div>
+              <div className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                فهم القصة الواقعية، المتغيرات، ولماذا وكيف تعمل الطريقة قبل القوانين
+              </div>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setExpMode('summary')}
+              className={`rounded-xl border p-2.5 text-start transition ${
+                expMode === 'summary'
+                  ? 'border-indigo-600 bg-indigo-50 ring-1 ring-indigo-600 dark:bg-indigo-950/50'
+                  : 'border-slate-200 bg-slate-50/70 hover:border-indigo-300 dark:border-slate-800 dark:bg-slate-800/50'
+              }`}
+            >
+              <div className="text-xs font-extrabold text-slate-900 dark:text-white">
+                مراجعة سريعة
+              </div>
+              <div className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                الدخول مباشرة للقوانين وتنبيهات الاختبار والأمثلة المحلولة
+              </div>
+            </button>
           </div>
         </div>
 

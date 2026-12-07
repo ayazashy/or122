@@ -3,6 +3,7 @@ import type {
   BlockFilter,
   ExamAttemptRecord,
   ExamBlockId,
+  ExplanationMode,
   Lang,
   OptionLetter,
   QuestionStatus,
@@ -18,7 +19,6 @@ export function createInitialProgressState(): UserProgressState {
     version: 1,
     profile: {
       name: '',
-      goal: 'high_final',
       onboarded: false,
     },
     settings: {
@@ -26,6 +26,7 @@ export function createInitialProgressState(): UserProgressState {
       theme: 'light',
       activeBlock: 'all',
       stepRevealMode: 'step',
+      explanationMode: 'scratch',
     },
     questionProgress: {},
     chapterChecklist: {},
@@ -46,16 +47,22 @@ function loadState(): UserProgressState {
     if (!raw) return base;
     const parsed = JSON.parse(raw) as Partial<UserProgressState>;
     if (!parsed || parsed.version !== 1) return base;
+    const rawProfile = parsed.profile as Partial<UserProfile> | undefined;
     return {
       ...base,
       ...parsed,
-      profile: { ...base.profile, ...(parsed.profile ?? {}) },
+      profile: {
+        name: typeof rawProfile?.name === 'string' ? rawProfile.name : base.profile.name,
+        onboarded: Boolean(rawProfile?.onboarded),
+      },
       settings: {
         ...base.settings,
         ...(parsed.settings ?? {}),
         lang: 'ar',
         stepRevealMode:
           parsed.settings?.stepRevealMode === 'all' ? 'all' : 'step',
+        explanationMode:
+          parsed.settings?.explanationMode === 'summary' ? 'summary' : 'scratch',
       },
       questionProgress: parsed.questionProgress ?? {},
       chapterChecklist: parsed.chapterChecklist ?? {},
@@ -142,6 +149,7 @@ interface ProgressContextValue {
   setActiveBlock: (block: BlockFilter) => void;
   setProfile: (profile: Partial<UserProfile>) => void;
   setStepRevealMode: (mode: 'step' | 'all') => void;
+  setExplanationMode: (mode: ExplanationMode) => void;
   recordAnswer: (qid: string, selected: OptionLetter, isCorrect: boolean) => void;
   toggleBookmark: (qid: string) => void;
   setQuestionNote: (qid: string, note: string) => void;
@@ -200,6 +208,13 @@ export const ProgressProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     setState((s) => ({
       ...s,
       settings: { ...s.settings, stepRevealMode },
+    }));
+  }, []);
+
+  const setExplanationMode = useCallback((explanationMode: ExplanationMode) => {
+    setState((s) => ({
+      ...s,
+      settings: { ...s.settings, explanationMode },
     }));
   }, []);
 
@@ -373,6 +388,7 @@ export const ProgressProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         setActiveBlock,
         setProfile,
         setStepRevealMode,
+        setExplanationMode,
         recordAnswer,
         toggleBookmark,
         setQuestionNote,
