@@ -238,11 +238,12 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
           <p className="text-xs leading-relaxed text-amber-950/90 dark:text-amber-100/90">
             {t.dashboard.finalIntelligenceDesc}
           </p>
-          <div className="grid grid-cols-3 gap-2 pt-1 text-center text-xs">
+          <div className="grid grid-cols-2 gap-2 pt-1 text-center text-xs sm:grid-cols-4">
             {[
-              { ch: 'Ch. 5', cid: 'ch5' as ChapterId, nameAr: 'نموذج النقل', nameEn: 'Transportation', share: '16 / 40' },
-              { ch: 'Ch. 6', cid: 'ch6' as ChapterId, nameAr: 'التخصيص الهنغاري', nameEn: 'Assignment', share: '14 / 40' },
-              { ch: 'Ch. 7', cid: 'ch7' as ChapterId, nameAr: 'غير الخطية 1D', nameEn: 'Nonlinear 1D', share: '10 / 40' },
+              { ch: 'Ch. 5', cid: 'ch5' as ChapterId, nameAr: 'نموذج النقل', nameEn: 'Transportation', share: '10 / 40' },
+              { ch: 'Ch. 6', cid: 'ch6' as ChapterId, nameAr: 'التخصيص الهنغاري', nameEn: 'Assignment', share: '10 / 40' },
+              { ch: 'Ch. 7', cid: 'ch7' as ChapterId, nameAr: 'غير الخطية 1D', nameEn: 'Nonlinear 1D', share: '8 / 40' },
+              { ch: 'Ch. 8', cid: 'ch8' as ChapterId, nameAr: 'نظرية القرار', nameEn: 'Decision Theory', share: '12 / 40' },
             ].map((b) => (
               <div key={b.ch} className="rounded-xl border border-amber-200 bg-white p-2 dark:border-amber-900/50 dark:bg-slate-900">
                 <div dir="ltr" className="math-ltr font-mono text-sm font-extrabold text-amber-700 dark:text-amber-400">

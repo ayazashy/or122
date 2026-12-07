@@ -96,11 +96,11 @@ export const FinalSimulatorPage: React.FC<FinalSimulatorPageProps> = ({
     let durationMin = 90;
 
     if (mode === 'final40') {
-      drawn = drawWeighted(questions, { ch5: 16, ch6: 14, ch7: 10 }, true);
+      drawn = drawWeighted(questions, { ch5: 10, ch6: 10, ch7: 8, ch8: 12 }, true);
       durationMin = 180;
     } else if (mode === 'finalHighYield') {
       const finalHy = questions.filter(
-        (q) => ['ch5', 'ch6', 'ch7'].includes(q.chapterId) && (q.repeatCount >= 2 || q.isHighYield),
+        (q) => ['ch5', 'ch6', 'ch7', 'ch8'].includes(q.chapterId) && (q.repeatCount >= 2 || q.isHighYield),
       );
       drawn = shuffleArray(finalHy).slice(0, 25);
       durationMin = 90;
@@ -176,7 +176,7 @@ export const FinalSimulatorPage: React.FC<FinalSimulatorPageProps> = ({
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {(
               [
-                ['final40', t.simulator.modeFinal40, '16 Ch.5 + 14 Ch.6 + 10 Ch.7 · 180 min', true],
+                ['final40', t.simulator.modeFinal40, '10 Ch.5 + 10 Ch.6 + 8 Ch.7 + 12 Ch.8 · 180 min', true],
                 ['finalHighYield', t.simulator.modeFinalHighYield, '25 Repeated Block-3 MCQs · 90 min', true],
                 ['midterm1', t.simulator.modeMid1, '10 Ch.1 + 10 Ch.2 · 90 min', false],
                 ['midterm2', t.simulator.modeMid2, '14 Ch.3 + 16 Ch.4 · 90 min', false],

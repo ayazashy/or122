@@ -4,6 +4,7 @@ import { SimplexTableau } from './SimplexTableau';
 import { TransportationMatrix } from './TransportationMatrix';
 import { HungarianMatrix } from './HungarianMatrix';
 import { IterationTable } from './IterationTable';
+import { DecisionMatrix } from './DecisionMatrix';
 
 export const VisualRenderer: React.FC<{ visual?: QuestionVisual }> = ({ visual }) => {
   if (!visual) return null;
@@ -17,6 +18,8 @@ export const VisualRenderer: React.FC<{ visual?: QuestionVisual }> = ({ visual }
       return <HungarianMatrix visual={visual} />;
     case 'iteration':
       return <IterationTable visual={visual} />;
+    case 'decision':
+      return <DecisionMatrix visual={visual} />;
     case 'table':
       return (
         <div dir="ltr" className="math-ltr my-3 w-full overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900">

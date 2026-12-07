@@ -427,6 +427,121 @@ export const CHAPTERS: ChapterMeta[] = [
       stopRowIndex: 2,
     },
   },
+  {
+    id: 'ch8',
+    code: 'Ch. 8',
+    titleAr: 'نظرية القرار (اتخاذ القرار)',
+    titleEn: 'Decision Theory',
+    summaryAr:
+      'اختيار البديل الأمثل من مجموعة بدائل متاحة عبر ثلاث بيئات: تحت التأكد، تحت المخاطرة (EMV, EOL, EVPI, Most Likelihood)، وتحت عدم التأكد (Laplace, Optimistic, Pessimistic, Hurwicz, Savage).',
+    summaryEn:
+      'Select the optimal alternative under three environments: Certainty, Risk (EMV/Expected Payoff, EOL, EVPI, Maximum Likelihood), and Uncertainty (Laplace, Maximax/Minimin, Maximin/Minimax, Hurwicz, and Savage Regret).',
+    ksuExamTipAr:
+      'ابدأ كل جدول قرار بتحديد نوعه (ربح Profit أم تكلفة Cost) وباتجاهه (هل البدائل صفوف أم أعمدة!). مسائل المحاضرة (مثل Ex4) واختبارات 452 و451 و432 و2021 تتكرر بالأرقام نفسها، ويمثّل الفصل نصيباً ضخماً في النهائي.',
+    ksuExamTipEn:
+      'First check two things on every table: (1) Profit (Max) vs Cost (Min), and (2) whether Alternatives are Rows or Columns. Questions from the lecture notes and past finals (452, 451, 432, 2021) repeat verbatim or with probability parameters.',
+    warningBannerAr:
+      'تنبيه 3 فخاخ رسمية في KSU: (1) في التكاليف تتبدّل القواعد: المتفائل Minimin، المتشائم Minimax، وجدول الندم يطرح منه أقل عمود (c_ij - min c_ij) ثم نختار أقل EOL/أقل Max. (2) في اختبارات 432 وبعض التمارين تكون البدائل أعمدة والحالات صفوفاً (اقرأ الرؤوس دائماً قبل الحساب). (3) عند إعطاء احتمالات في قسم المخاطرة فإن عبارة regret criterion تعني EOL (احسب EOL بالاحتمالات)، أما بدون احتمالات فتعني Savage Minimax Regret.',
+    warningBannerEn:
+      'Three critical KSU traps: (a) Cost vs Profit rule-flipping: for Cost, Optimistic = Minimin, Pessimistic = Minimax, Opportunity Loss = c_ij - min_i c_ij, and Hurwicz minimizes alpha*min + (1-alpha)*max. (b) Table orientation: Final 452/451/2021 & Lectures put Alternatives in ROWS, whereas Final 432 & Tutorial Ex.1 put them in COLUMNS. (c) Terminology: under Risk (with probabilities given), "regret criterion" asks for minimum EOL; under Uncertainty (no probabilities), Savage minimizes the maximum regret.',
+    checklistAr: [
+      'تمييز جداول الربح (تعظيم Max) عن جداول التكلفة (تصغير Min) قبل أي عملية حسابية',
+      'تحديد اتجاه الجدول (البدائل صفوف أم أعمدة) عند حساب المتوسطات والندم',
+      'إتقان معايير عدم التأكد الخمسة: Laplace و Optimistic و Pessimistic و Hurwicz و Savage',
+      'إتقان معايير المخاطرة: Expected Payoff (EMV) و جدول الخسارة الضائعة EOL و Most Likelihood و EVPI',
+      'حساب فترة معامل التفاؤل alpha في Hurwicz وفترة الاحتمال p التي تُبقي بديلاً معيناً هو الأمثل',
+    ],
+    checklistEn: [
+      'Check Profit (Max) vs Cost (Min) before applying any decision rule',
+      'Verify table orientation (Alternatives as rows vs columns) when slicing states of nature',
+      'Master all 5 Uncertainty criteria: Laplace, Optimistic, Pessimistic, Hurwicz, and Savage Regret',
+      'Master Risk criteria: Expected Payoff (EMV), Opportunity Loss / EOL, Most Likelihood, and EVPI = min EOL',
+      'Solve inequality intervals for Hurwicz alpha-ranges and state probability p-ranges',
+    ],
+    formulas: [
+      {
+        labelAr: 'القيمة النقدية المتوقعة (تحت المخاطرة)',
+        labelEn: 'Expected Monetary Value / Expected Payoff (Risk)',
+        tex: '\\text{EMV}(a_i) = E(a_i) = \\sum_{j=1}^{m} r_{ij}\\, p_j',
+        noteAr: 'نختار أكبر E(a_i) للربح، وأصغر E(a_i) للتكلفة.',
+        noteEn: 'Pick largest E(a_i) for Profit tables; smallest E(a_i) for Cost tables.',
+      },
+      {
+        labelAr: 'جدول الخسارة الضائعة / الندم وخسارة الفرصة المتوقعة (EOL)',
+        labelEn: 'Opportunity Loss L_{ij} & Expected Opportunity Loss (EOL)',
+        tex: 'L_{ij} = \\begin{cases} \\max_i r_{ij} - r_{ij} & (\\text{Profit}) \\\\ c_{ij} - \\min_i c_{ij} & (\\text{Cost}) \\end{cases}, \\qquad \\text{EOL}(a_i) = \\sum_{j=1}^{m} L_{ij}\\, p_j',
+        noteAr: 'نختار دائماً البديل صاحب أقل EOL سواء للربح أو للتكلفة.',
+        noteEn: 'Always minimize EOL for both Profit and Cost matrices.',
+      },
+      {
+        labelAr: 'القيمة المتوقعة للمعلومة الكاملة (EVPI)',
+        labelEn: 'Expected Value of Perfect Information (EVPI)',
+        tex: '\\text{EVPI} = |\\text{EPPI} - \\text{Opt EMV}| = \\min_i \\text{EOL}(a_i), \\quad \\text{EPPI} = \\sum_{j=1}^m p_j \\,(\\text{best payoff in } S_j)',
+      },
+      {
+        labelAr: 'معايير عدم التأكد: Laplace و Optimistic و Pessimistic',
+        labelEn: 'Uncertainty: Laplace, Optimistic & Pessimistic',
+        tex: '\\text{Laplace: } E(a_i) = \\frac{1}{m}\\sum_{j=1}^m r_{ij}, \\quad \\text{Opt: } \\begin{cases}\\max_i\\max_j & (\\text{Profit})\\\\\\min_i\\min_j & (\\text{Cost})\\end{cases}, \\quad \\text{Pess: } \\begin{cases}\\max_i\\min_j & (\\text{Profit})\\\\\\min_i\\max_j & (\\text{Cost})\\end{cases}',
+      },
+      {
+        labelAr: 'معيار هورويتز (Hurwicz) بمعامل التفاؤل alpha',
+        labelEn: 'Hurwicz Criterion (0 <= alpha <= 1)',
+        tex: 'V(a_i) = \\begin{cases} \\alpha(\\max_j r_{ij}) + (1-\\alpha)(\\min_j r_{ij}) & \\text{(Profit: choose Max)} \\\\ \\alpha(\\min_j c_{ij}) + (1-\\alpha)(\\max_j c_{ij}) & \\text{(Cost: choose Min)} \\end{cases}',
+      },
+      {
+        labelAr: 'معيار سافاج للندم (تحت عدم التأكد)',
+        labelEn: 'Savage Minimax Regret Criterion (Uncertainty)',
+        tex: '\\min_i \\left\\{ \\max_j L_{ij} \\right\\}',
+        noteAr: 'نكوّن جدول الخسارة الضائعة L_{ij} لكل حالة طبيعة، نأخذ أكبر ندم في كل بديل، ثم نختار البديل صاحب أصغر قيمة.',
+        noteEn: 'Build the Opportunity Loss matrix L_{ij}, take each alternative\'s worst regret, and choose the alternative with the minimum maximum regret.',
+      },
+    ],
+    concepts: [
+      {
+        titleAr: 'المكونات الخمسة لنظرية القرار',
+        titleEn: 'Five Main Components of Decision Theory',
+        bodyAr:
+          'تتكوّن مسألة اتخاذ القرار من خمسة عناصر رئيسية: (1) متخذ القرار المسؤول عن اختيار البديل الأفضل، (2) البدائل أو الحلول الممكنة المتاحة، (3) الأحداث أو حالات الطبيعة الخارجة عن السيطرة، (4) عدم التأكد/الاحتمالات، و(5) جدول القرار أو مصفوفة العوائد.',
+        bodyEn:
+          'Per the lecture notes, Decision Theory selects the best alternative across five components: (1) Decision maker, (2) Alternatives (acts/strategies), (3) Events or states of nature, (4) Uncertainty, and (5) Decision table / payoff matrix.',
+      },
+      {
+        titleAr: 'البيئات الثلاث لاتخاذ القرار ومعيار الاحتمال الأرجح',
+        titleEn: 'Three Decision Environments & Maximum Likelihood',
+        bodyAr:
+          '(1) تحت التأكد: حالة طبيعة واحدة معلومة مسبقاً (مثال تعيين الفنيين الثلاثة في Ex1). (2) تحت المخاطرة: توجد احتمالات لحالات الطبيعة وتُحل بـ EMV أو EOL أو Most Likelihood (الذي يركّز على حالة الطبيعة ذات أعلى احتمال ثم يختار أفضل ربح أو أقل تكلفة ضمنها فقط). (3) تحت عدم التأكد: لا توجد احتمالات ونطبق Laplace أو المتفائل أو المتشائم أو Hurwicz أو Savage.',
+        bodyEn:
+          '(1) Under Certainty: full information, single known state (e.g., 3x3 technician repair assignment in Ex1). (2) Under Risk (probabilistic): solved using EMV, EOL, or Maximum Likelihood (which locates the single state of nature with the highest probability and picks the best payoff in that state alone). (3) Under Uncertainty: no probabilities known — solved with Laplace, Optimistic, Pessimistic, Hurwicz, or Savage.',
+      },
+      {
+        titleAr: 'مدى أمثلية معامل التفاؤل alpha أو الاحتمال p',
+        titleEn: 'Sensitivity Intervals for alpha (Hurwicz) & State Probability p',
+        bodyAr:
+          'لإيجاد مدى قيم alpha (أو احتمال السطر الأول p) الذي يُبقي البديل A* هو الأفضل: نكتب دالة V(A_i) خطياً بدلالة alpha لكل بديل، ثم نُكوّن المتباينات V(A*) >= V(A_j) للربح أو V(A*) <= V(A_j) للتكلفة، ونأخذ تقاطع الفترات مع [0, 1].',
+        bodyEn:
+          'To find the interval of alpha (Hurwicz) or probability p keeping alternative A* optimal: express V(A_i) linearly in alpha (or E(A_i) in p), solve V(A*) >= V(A_j) for Profit (or <= for Cost) against every competing alternative, and intersect with [0, 1].',
+      },
+    ],
+    workedVisual: {
+      kind: 'decision',
+      tableType: 'profit',
+      rowHeaderLabel: 'Alt.',
+      colGroupLabel: 'State of nature',
+      rowLabels: ['a1', 'a2', 'a3'],
+      colLabels: ['S1', 'S2', 'S3'],
+      probabilities: [0.5, 0.3, 0.2],
+      values: [
+        [12, 8, 7],
+        [25, 10, -2],
+        [16.5, 8.5, 6.5],
+      ],
+      summaryColLabel: 'EMV',
+      summaryColValues: [9.8, 15.1, 12.1],
+      highlightRowIndex: 1,
+      captionAr: 'مثال المحاضرة المعتمد (Ex2 & Ex4): أرباح a2 تعطي أكبر EMV = 15.1 وأقل EOL = 1.8',
+      captionEn: 'Lecture Ex2 & Ex4 Payoff Matrix: a2 maximizes EMV (15.1) and minimizes EOL (1.8)',
+    },
+  },
 ];
 
 export const CHAPTER_BY_ID: Record<ChapterId, ChapterMeta> = CHAPTERS.reduce(

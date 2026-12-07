@@ -5,7 +5,7 @@ export type ActiveTab = 'dashboard' | 'study' | 'practice' | 'simulator' | 'plan
 export type ExamBlockId = 'midterm1' | 'midterm2' | 'final';
 export type BlockFilter = 'all' | ExamBlockId;
 
-export type ChapterId = 'ch1' | 'ch2' | 'ch3' | 'ch4' | 'ch5' | 'ch6' | 'ch7';
+export type ChapterId = 'ch1' | 'ch2' | 'ch3' | 'ch4' | 'ch5' | 'ch6' | 'ch7' | 'ch8';
 
 export type SourceTag =
   | 'past_exam'
@@ -132,11 +132,28 @@ export interface GenericTableVisual {
   captionEn?: string;
 }
 
+export interface DecisionMatrixVisual {
+  kind: 'decision';
+  tableType: 'profit' | 'cost' | 'regret';
+  rowHeaderLabel?: string;
+  colGroupLabel?: string;
+  rowLabels: string[];
+  colLabels: string[];
+  probabilities?: (number | string)[];
+  values: (number | string)[][];
+  summaryColLabel?: string;
+  summaryColValues?: (number | string)[];
+  highlightRowIndex?: number;
+  captionAr?: string;
+  captionEn?: string;
+}
+
 export type QuestionVisual =
   | SimplexTableauVisual
   | TransportationMatrixVisual
   | HungarianMatrixVisual
   | IterationTableVisual
+  | DecisionMatrixVisual
   | GenericTableVisual;
 
 export interface McqOption {

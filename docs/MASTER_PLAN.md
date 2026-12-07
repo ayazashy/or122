@@ -12,7 +12,7 @@
 Unlike cumulative mathematics courses, **OR 122 at KSU operates on a non-cumulative "blocks" model**:
 1. Each exam (**Midterm 1**, **Midterm 2**, **Final Exam**) tests completely distinct chapters with no overlap.
 2. **The assignment of chapters to exams changes across academic terms.** Therefore:
-   - Every chapter, concept card, formula, diagram, and MCQ in the codebase MUST be tagged strictly by its canonical `chapterId` (`ch1`..`ch7`), NEVER hardcoded to an exam label.
+   - Every chapter, concept card, formula, diagram, and MCQ in the codebase MUST be tagged strictly by its canonical `chapterId` (`ch1`..`ch8`), NEVER hardcoded to an exam label.
    - A single central configuration module (`src/data/termBlocks.ts`) maps `chapterId[]` -> Exam Block (`midterm1`, `midterm2`, `final`). Remapping the entire platform for a future semester (e.g., 482 or 491) requires editing **one file only**.
 
 ### Term 481 Official Block Mapping
@@ -21,11 +21,10 @@ Unlike cumulative mathematics courses, **OR 122 at KSU operates on a non-cumulat
 | :--- | :--- | :--- | :--- |
 | **Block 1 — Midterm 1** | Non-Cumulative | **Ch. 1:** LP Modeling<br>**Ch. 2:** Graphical Approach (2 Variables) | Midterm 1 |
 | **Block 2 — Midterm 2** | Non-Cumulative | **Ch. 3:** Sensitivity Analysis<br>**Ch. 4:** The Simplex Algorithm | Midterm 2 |
-| **Block 3 — Final Exam ⭐** | **Non-Cumulative (Priority)** | **Ch. 5:** Transportation Model<br>**Ch. 6:** Assignment Model<br>**Ch. 7:** Nonlinear Optimality in 1D | **40 MCQ Questions** (Heavy Past-Exam Reuse) |
+| **Block 3 — Final Exam ⭐** | **Non-Cumulative (Priority)** | **Ch. 5:** Transportation Model<br>**Ch. 6:** Assignment Model<br>**Ch. 7:** Nonlinear Optimality in 1D<br>**Ch. 8:** Decision Theory | **40 MCQ Questions** (Heavy Past-Exam Reuse) |
 
 ### Term 481 Scope Exclusion Gate
-Older KSU OR 122 / OR 100 past finals and midterms frequently contain topics moved to other courses or dropped in Term 481:
-- **Decision Theory** (Laplace, Maximin/Pessimistic, Maximax/Optimistic, Hurwicz, Savage Regret, Expected Payoff / EOL / Most Likely)
+Older KSU OR 122 / OR 100 past finals and midterms also contain topics not included in Term 481:
 - **Markov Chains**
 - **Queueing Theory**
 - **Network Models** (Shortest Path / Bellman / Kruskal MST)
@@ -39,7 +38,7 @@ These topics are **strictly excluded** from active Term 481 drills and the 40-MC
 A full SHA-256 deduplication and page-by-page inspection of all course lectures, tutorials, exercise sheets, and past exams (1433H–1446H / 2019–2025) revealed:
 - **77 raw files -> 73 unique files by SHA-256**, plus 1 master compilation PDF (`OPER122 - Final.pdf`, 85 pages aggregating 15 past finals) and paired `.docx`/`.pdf` versions.
 - **Cross-Semester Shifting Discovery:** Because KSU rotates chapter blocks between Mid 2 and Final across semesters:
-  - Several recent Finals (`441`, `451`, `452`, `432`, `Sample`) contain mostly **out-of-scope** topics (Decision Theory, Markov, Queueing, Networks).
+  - Recent Finals (`452`, `451`, `432`, `2021`, `1441`) supply **in-scope Decision Theory (`ch8`)** (plus out-of-scope Markov, Queueing, and Networks that remain excluded).
   - Meanwhile, **Term 481 Final questions (Transportation & Assignment)** are heavily concentrated inside **both** past Finals (`442`, `1444`, `2021`, `1438/39`, `1437/38`, `1436/37`) **AND** past Midterm 2 exams (`Mid2 452`, `Mid2 451`, `Mid2 432`, `OR100 Mid2 451`).
   - **Term 481 Midterm 2 questions (Simplex)** live primarily in `Mid2 462`, `Mid2 452`, `Mid2 44 3rd Sem`, `Mid2 432`, and `OR100 461 Mid 2`.
   - **Term 481 Final Ch.7 (Nonlinear 1D)** is covered by official Lecture 8 slides and `Exercise_7_0` (plus instructor exercises), requiring full extraction of every official slide example & exercise plus exam-style MCQ variants clearly tagged by provenance.

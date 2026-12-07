@@ -41,9 +41,9 @@ export const TERM_BLOCKS: TermBlockConfig[] = [
     isPriority: true,
     titleAr: 'الاختبار النهائي',
     titleEn: 'Final Exam',
-    subtitleAr: 'النقل + التخصيص + الأمثلية غير الخطية في بُعد واحد ⭐',
-    subtitleEn: 'Transportation + Assignment + Nonlinear 1D ⭐',
-    chapters: ['ch5', 'ch6', 'ch7'],
+    subtitleAr: 'النقل + التخصيص + الأمثلية غير الخطية في بُعد واحد + نظرية القرار ⭐',
+    subtitleEn: 'Transportation + Assignment + Nonlinear 1D + Decision Theory ⭐',
+    chapters: ['ch5', 'ch6', 'ch7', 'ch8'],
     examQuestionCount: 40,
     durationMinutes: 180,
     examFormatAr: '40 سؤال اختيار من متعدد — تكرار عالٍ من الاختبارات السابقة',
@@ -55,13 +55,11 @@ export const TERM_BLOCKS: TermBlockConfig[] = [
 export const OUT_OF_SCOPE_TOPICS = {
   term: ACTIVE_TERM,
   ar: [
-    'نظرية القرار (Decision Theory: Laplace, Maximin, Maximax, Hurwicz, Savage, EOL)',
     'سلاسل ماركوف (Markov Chains)',
     'صفوف الانتظار (Queueing Theory)',
     'الشبكات ومسار أقصر طريق (Networks / Bellman / Kruskal)',
   ],
   en: [
-    'Decision Theory (Laplace, Maximin, Maximax, Hurwicz, Savage, EOL)',
     'Markov Chains',
     'Queueing Theory',
     'Network Models (Shortest Path / Bellman / Kruskal)',
