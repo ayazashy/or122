@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { ActiveTab, ChapterId, ExamBlockId } from './types';
-import { SEED_QUESTIONS } from './data/seedQuestions';
+import { ALL_QUESTIONS } from './data/questions';
 import { useProgressStore } from './store/useProgressStore';
 import { trackEvent } from './utils/analytics';
 import { TopBar } from './components/TopBar';
@@ -22,7 +22,9 @@ export default function App() {
   const [practiceChapter, setPracticeChapter] = useState<ChapterId | 'all'>('all');
   const [focusQuestionId, setFocusQuestionId] = useState<string | null>(null);
   const [highYieldOnly, setHighYieldOnly] = useState(false);
-  const [simMode, setSimMode] = useState<'final40' | 'finalHighYield' | 'midterm1' | 'midterm2'>('final40');
+  const [simMode, setSimMode] = useState<'final40' | 'finalHighYield' | 'midterm1' | 'midterm2'>(
+    'final40',
+  );
 
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -54,23 +56,26 @@ export default function App() {
     blockId: ExamBlockId,
     questionId?: string,
     onlyHighYield = false,
+    chapterId?: ChapterId,
   ) => {
     setActiveBlock(blockId);
-    setPracticeChapter('all');
+    setPracticeChapter(chapterId ?? 'all');
     setFocusQuestionId(questionId ?? null);
     setHighYieldOnly(onlyHighYield);
     setActiveTab('practice');
-    trackEvent('navigate_practice_block', { blockId, onlyHighYield });
+    trackEvent('navigate_practice_block', { blockId, onlyHighYield, chapterId });
   };
 
   const handleGoSimulator = (blockId: ExamBlockId) => {
-    setSimMode(blockId === 'midterm1' ? 'midterm1' : blockId === 'midterm2' ? 'midterm2' : 'final40');
+    setSimMode(
+      blockId === 'midterm1' ? 'midterm1' : blockId === 'midterm2' ? 'midterm2' : 'final40',
+    );
     setActiveTab('simulator');
     trackEvent('navigate_simulator', { blockId });
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+    <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
       <TopBar
         onOpenSidebar={() => setMobileSidebarOpen(true)}
         onOpenSearch={() => setSearchOpen(true)}
@@ -90,7 +95,7 @@ export default function App() {
         >
           {activeTab === 'dashboard' && (
             <DashboardPage
-              questions={SEED_QUESTIONS}
+              questions={ALL_QUESTIONS}
               onGoStudyBlock={handleGoStudyBlock}
               onGoPracticeBlock={handleGoPracticeBlock}
               onGoSimulator={handleGoSimulator}
@@ -112,7 +117,7 @@ export default function App() {
 
           {activeTab === 'practice' && (
             <PracticePage
-              questions={SEED_QUESTIONS}
+              questions={ALL_QUESTIONS}
               chapterFilter={practiceChapter}
               onChangeChapterFilter={setPracticeChapter}
               focusQuestionId={focusQuestionId}
@@ -121,7 +126,7 @@ export default function App() {
           )}
 
           {activeTab === 'simulator' && (
-            <FinalSimulatorPage questions={SEED_QUESTIONS} initialMode={simMode} />
+            <FinalSimulatorPage questions={ALL_QUESTIONS} initialMode={simMode} />
           )}
 
           {activeTab === 'plan' && <PlanPage />}
@@ -138,7 +143,7 @@ export default function App() {
 
       <SearchModal
         open={searchOpen}
-        questions={SEED_QUESTIONS}
+        questions={ALL_QUESTIONS}
         onClose={() => setSearchOpen(false)}
         onSelectChapter={(cid) => {
           setSelectedChapter(cid);
